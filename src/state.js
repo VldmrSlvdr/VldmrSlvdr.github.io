@@ -77,18 +77,26 @@ export function setViewMode(mode) {
     notify('viewMode', mode);
 }
 
-export function setActiveSection(sectionId, { updateHash = true, postSlug = null } = {}) {
+export function setActiveSection(sectionId, { updateHash = true, postSlug = null, push = false } = {}) {
     state.activeSection = sectionId;
     state.activePostSlug = sectionId === 'blog' ? postSlug : null;
     if (updateHash) {
+        let nextUrl = window.location.pathname + window.location.search;
         if (sectionId === 'blog' && postSlug) {
-            history.replaceState(null, '', `#blog/${encodeURIComponent(postSlug)}`);
+            const prefix = state.viewMode === 'overview' ? 'overview/blog' : 'blog';
+            nextUrl = `#${prefix}/${encodeURIComponent(postSlug)}`;
         } else if (sectionId) {
-            history.replaceState(null, '', `#${sectionId}`);
+            const prefix = state.viewMode === 'overview' ? 'overview/' : '';
+            nextUrl = `#${prefix}${sectionId}`;
         } else if (state.viewMode === 'overview') {
-            history.replaceState(null, '', '#overview');
+            nextUrl = '#overview';
+        }
+
+        const currentTarget = window.location.hash || (window.location.pathname + window.location.search);
+        if (push && nextUrl !== currentTarget) {
+            history.pushState(null, '', nextUrl);
         } else {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
+            history.replaceState(null, '', nextUrl);
         }
     }
     notify('section', sectionId);

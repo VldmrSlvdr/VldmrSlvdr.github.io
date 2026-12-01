@@ -26,18 +26,20 @@ import {
 
 let engine = null;
 
-function openZone(zoneId, { fromHash = false, postSlug = null } = {}) {
+function openZone(zoneId, { fromHash = false, postSlug = null, keepViewMode = false } = {}) {
     const visibleIds = getVisibleMenu().map((m) => m.id);
     if (!ZONES.includes(zoneId) || (visibleIds.length && !visibleIds.includes(zoneId))) return;
     closeDiscoDialogue();
-    if (state.viewMode === 'overview') {
+    if (!keepViewMode && state.viewMode === 'overview') {
         setViewMode('world');
     }
     state.welcomeDismissed = true;
     document.getElementById('welcome-card')?.classList.add('dismissed');
 
     setActiveSection(zoneId, { updateHash: !fromHash, postSlug });
-    engine?.travelToZone(zoneId);
+    if (state.viewMode === 'world') {
+        engine?.travelToZone(zoneId);
+    }
     renderChrome({ onOpenZone: openZone, onTriggerSignal });
     renderDrawer(zoneId, onTriggerSignal);
     if (!fromHash) sfx.open();
@@ -56,16 +58,61 @@ function onTriggerSignal() {
 }
 
 function applyInitialHash() {
-    const raw = window.location.hash.replace('#', '');
-    if (!raw) return;
-    if (raw.toLowerCase() === 'overview') {
+    const raw = window.location.hash.replace(/^#/, '');
+    const lower = raw.toLowerCase();
+
+    if (!raw) {
+        if (state.activeSection) closeDrawer({ updateHash: false });
+        if (state.viewMode !== 'world') {
+            setViewMode('world');
+            renderChrome({ onOpenZone: openZone, onTriggerSignal });
+        }
+        return;
+    }
+
+    // Overview internal section anchor links (#ov-profile, #ov-blog, etc.)
+    if (lower.startsWith('ov-')) {
+        if (state.viewMode !== 'overview') {
+            setViewMode('overview');
+            renderChrome({ onOpenZone: openZone, onTriggerSignal });
+        }
+        document.getElementById(raw)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+    }
+
+    // Dedicated Overview article link: #overview/blog/<slug>
+    if (lower.startsWith('overview/blog/')) {
+        const slug = decodeURIComponent(raw.slice('overview/blog/'.length));
+        closeDiscoDialogue();
+        setViewMode('overview');
+        setActiveSection('blog', { updateHash: false, postSlug: slug });
+        renderChrome({ onOpenZone: openZone, onTriggerSignal });
+        renderDrawer('blog', onTriggerSignal);
+        return;
+    }
+
+    // Overview drawer section link: #overview/<section>
+    if (lower.startsWith('overview/')) {
+        const sec = lower.slice('overview/'.length);
+        if (ZONES.includes(sec)) {
+            closeDiscoDialogue();
+            setViewMode('overview');
+            setActiveSection(sec, { updateHash: false });
+            renderChrome({ onOpenZone: openZone, onTriggerSignal });
+            renderDrawer(sec, onTriggerSignal);
+            return;
+        }
+    }
+
+    if (lower === 'overview') {
+        if (state.activeSection) closeDrawer({ updateHash: false });
         setViewMode('overview');
         renderChrome({ onOpenZone: openZone, onTriggerSignal });
-    } else if (raw.toLowerCase().startsWith('blog/')) {
+    } else if (lower.startsWith('blog/')) {
         const slug = decodeURIComponent(raw.slice(5));
         openZone('blog', { fromHash: true, postSlug: slug });
-    } else if (ZONES.includes(raw.toLowerCase())) {
-        openZone(raw.toLowerCase(), { fromHash: true });
+    } else if (ZONES.includes(lower)) {
+        openZone(lower, { fromHash: true });
     }
 }
 
@@ -175,17 +222,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             closeDrawer();
             return;
         }
-        if (state.activeSection && state.viewMode === 'world') {
+        if (state.activeSection) {
             const visibleIds = getVisibleMenu().map((m) => m.id);
             if (!visibleIds.length) return;
             if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 const idx = visibleIds.indexOf(state.activeSection);
-                openZone(visibleIds[(idx - 1 + visibleIds.length) % visibleIds.length]);
+                openZone(visibleIds[(idx - 1 + visibleIds.length) % visibleIds.length], { keepViewMode: true });
             } else if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 const idx = visibleIds.indexOf(state.activeSection);
-                openZone(visibleIds[(idx + 1) % visibleIds.length]);
+                openZone(visibleIds[(idx + 1) % visibleIds.length], { keepViewMode: true });
             }
             return;
         }
@@ -197,6 +244,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     window.addEventListener('hashchange', applyInitialHash);
+    window.addEventListener('popstate', applyInitialHash);
 
     try {
         await loadContent();

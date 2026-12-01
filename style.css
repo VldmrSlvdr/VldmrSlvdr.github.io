@@ -1144,12 +1144,16 @@ html[data-theme='parchment'] .filter-pill.active {
 }
 
 .copy-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     background: var(--ui-bg);
     border: 1px solid var(--ui-border);
     color: var(--ui-text-muted);
     font-family: var(--font-pixel-cjk);
     font-size: 11px;
     padding: 3px 8px;
+    text-decoration: none;
     cursor: pointer;
 }
 

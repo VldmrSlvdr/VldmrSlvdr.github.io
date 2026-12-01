@@ -45,6 +45,7 @@ const UI_STRINGS = {
             competition: 'AI Competition',
         },
         copyCitation: 'Copy',
+        copyLink: 'Copy Link',
         openLink: 'Link ↗',
         copied: 'Copied to clipboard!',
         copyEmail: 'Copy Email',
@@ -124,6 +125,7 @@ const UI_STRINGS = {
             competition: 'AIコンペ',
         },
         copyCitation: 'コピー',
+        copyLink: 'リンクをコピー',
         openLink: 'リンク ↗',
         copied: 'クリップボードにコピーしました！',
         copyEmail: 'メールをコピー',
@@ -203,6 +205,7 @@ const UI_STRINGS = {
             competition: 'AI 建模竞赛',
         },
         copyCitation: '复制',
+        copyLink: '复制链接',
         openLink: '链接 ↗',
         copied: '已复制到剪贴板！',
         copyEmail: '复制邮箱',
@@ -593,24 +596,31 @@ function buildPublicationsHTML(section, str, { interactive = true } = {}) {
 }
 
 // --- BLOG KANBAN BOARD + BUILT-IN MARKDOWN READER ---
-function buildBlogHTML(section, str, { interactive = true } = {}) {
+function buildBlogHTML(section, str, { interactive = true, inOverview = false } = {}) {
     const publicPosts = (state.postsData || [])
         .filter((p) => p.visible !== false)
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
-    // Article Reader Mode when a Markdown post is opened
-    if (interactive && state.activePostSlug) {
+    const useOverviewRoute = inOverview || state.viewMode === 'overview';
+    const postHashPrefix = useOverviewRoute ? '#overview/blog/' : '#blog/';
+
+    // Article Reader Mode when a Markdown post is opened in the slide-over viewer
+    if (interactive && !inOverview && state.activePostSlug) {
         const post = publicPosts.find((p) => p.slug === state.activePostSlug);
         if (post) {
             const tagsHtml = (post.tags || []).map((t) => `<span class="skill-pill">#${escapeHtml(t)}</span>`).join('');
             const bodyHtml = post.markdown
                 ? renderMarkdown(post.markdown)
-                : `<p class="md-p">${escapeHtml(post.summary || '')}</p><p class="md-p"><em>Full text is hosted on Hexo — import the <code>.md</code> file in your Local Dashboard to render it natively here.</em></p>`;
+                : `<p class="md-p">${escapeHtml(post.summary || '')}</p><p class="md-p"><em>Full text is not yet stored in Markdown — import the <code>.md</code> file in your Local Dashboard to render it natively here.</em></p>`;
+            const shareUrl = `${window.location.origin}${window.location.pathname}${postHashPrefix}${encodeURIComponent(post.slug)}`;
 
             return `
                 <div class="md-reader-bar">
                     <button class="pixel-cta secondary js-blog-back">${escapeHtml(str.backToBoard)}</button>
-                    ${post.externalUrl ? `<a class="pixel-cta" href="${escapeHtml(post.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(str.readHexo)}</a>` : ''}
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="pixel-cta secondary js-copy-text" data-copy="${escapeHtml(shareUrl)}">🔗 ${escapeHtml(str.copyLink || 'Copy Link')}</button>
+                        ${post.externalUrl ? `<a class="pixel-cta" href="${escapeHtml(post.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(str.openLink || 'Link ↗')}</a>` : ''}
+                    </div>
                 </div>
                 <article class="md-article">
                     <div class="kanban-meta">
@@ -626,7 +636,7 @@ function buildBlogHTML(section, str, { interactive = true } = {}) {
         }
     }
 
-    // Filter & Search
+    // Filter & Search (synced between World drawer and Overview view)
     const q = interactive ? state.blogQuery.trim().toLowerCase() : '';
     const src = interactive ? state.blogSource : 'all';
     const activeTag = interactive ? state.blogTag : '';
@@ -685,12 +695,12 @@ function buildBlogHTML(section, str, { interactive = true } = {}) {
                         const hasMd = Boolean(p.markdown && p.markdown.trim());
                         const badgeText = p.source === 'hexo' ? 'HEXO' : p.source === 'archive' ? 'ARCHIVE' : 'MD';
                         const tags = (p.tags || []).slice(0, 4).map((t) => `<span class="skill-pill">#${escapeHtml(t)}</span>`).join('');
-                        const actionBtn =
-                            hasMd && interactive
-                                ? `<button class="copy-mini-btn js-open-post" data-slug="${escapeHtml(p.slug)}">${escapeHtml(str.readArticle)}</button>`
-                                : p.externalUrl
-                                  ? `<a class="copy-mini-btn" style="text-decoration:none;" href="${escapeHtml(p.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(str.readHexo)}</a>`
-                                  : '';
+                        const articleHref = `${postHashPrefix}${encodeURIComponent(p.slug)}`;
+                        const actionBtn = hasMd
+                            ? `<a class="copy-mini-btn js-open-post" href="${escapeHtml(articleHref)}" data-slug="${escapeHtml(p.slug)}">${escapeHtml(str.readArticle)}</a>`
+                            : p.externalUrl
+                              ? `<a class="copy-mini-btn" href="${escapeHtml(p.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(str.readHexo)}</a>`
+                              : '';
                         return `
                     <article class="kanban-card">
                         <div class="kanban-meta">
@@ -703,7 +713,7 @@ function buildBlogHTML(section, str, { interactive = true } = {}) {
                             <div class="skill-pills">${tags}</div>
                             <div style="display:flex; gap:6px;">
                                 ${actionBtn}
-                                ${hasMd && p.externalUrl && interactive ? `<a class="copy-mini-btn" style="text-decoration:none;" href="${escapeHtml(p.externalUrl)}" target="_blank" rel="noopener noreferrer">↗</a>` : ''}
+                                ${hasMd && p.externalUrl ? `<a class="copy-mini-btn" href="${escapeHtml(p.externalUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(str.openLink || 'Link ↗')}">↗</a>` : ''}
                             </div>
                         </div>
                     </article>
@@ -766,7 +776,7 @@ function buildContactHTML(section, str) {
     `;
 }
 
-export function buildSectionHTML(sectionId, { interactive = true } = {}) {
+export function buildSectionHTML(sectionId, { interactive = true, inOverview = false } = {}) {
     const langData = state.contentData[state.lang];
     const section = langData?.sections?.[sectionId];
     if (!section) return '';
@@ -775,7 +785,7 @@ export function buildSectionHTML(sectionId, { interactive = true } = {}) {
     if (sectionId === 'profile') return buildProfileHTML(section, str);
     if (sectionId === 'projects') return buildProjectsHTML(section);
     if (sectionId === 'publications') return buildPublicationsHTML(section, str, { interactive });
-    if (sectionId === 'blog') return buildBlogHTML(section, str, { interactive });
+    if (sectionId === 'blog') return buildBlogHTML(section, str, { interactive, inOverview });
     if (sectionId === 'contact') return buildContactHTML(section, str);
     return '';
 }
@@ -958,7 +968,7 @@ export function renderChrome({ onOpenZone, onTriggerSignal }) {
         welcomeCard?.classList.remove('hidden');
     }
 
-    if (state.activeSection && state.viewMode === 'world') {
+    if (state.activeSection) {
         renderDrawer(state.activeSection, onTriggerSignal);
     }
     if (isDiscoOpen()) {
@@ -1005,7 +1015,20 @@ export function updateProximityPrompt() {
     wrap.classList.remove('hidden');
 }
 
+function rerenderOverviewSection(targetId, onTriggerSignal) {
+    const block = document.getElementById(`ov-${targetId}`);
+    if (!block) return;
+    const str = getStrings();
+    const visibleMenu = getVisibleMenu();
+    const entry = visibleMenu.find((m) => m.id === targetId);
+    const heading = entry ? `<h2>${str.zoneIcons[entry.id] || ''} ${escapeHtml(entry.label)}</h2>` : '';
+    block.innerHTML = `${heading}${buildSectionHTML(targetId, { interactive: true, inOverview: true })}`;
+    wireDynamicContentEvents(block, 'overview', onTriggerSignal);
+}
+
 function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
+    const isOverview = sectionId === 'overview';
+
     container.querySelectorAll('.js-copy-text').forEach((btn) => {
         btn.addEventListener('click', () => copyText(btn.dataset.copy || ''));
     });
@@ -1014,7 +1037,7 @@ function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
         btn.addEventListener('click', () => {
             state.heroLevel = Math.floor(Math.random() * 100) + 1;
             sfx.bounce();
-            if (state.viewMode === 'overview') renderOverview(onTriggerSignal);
+            if (isOverview) rerenderOverviewSection('profile', onTriggerSignal);
             else renderDrawer(sectionId, onTriggerSignal);
         });
     });
@@ -1026,17 +1049,26 @@ function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
         });
     });
 
-    // Publications search & filter
+    // Publications search & filter (synced across Drawer & Overview)
     const pubSearch = container.querySelector('.js-pub-search');
     if (pubSearch) {
         pubSearch.addEventListener('input', (e) => {
             const pos = e.target.selectionStart;
             state.pubQuery = e.target.value;
-            renderDrawer('publications', onTriggerSignal);
-            const nextInput = document.querySelector('#drawer-body .js-pub-search');
-            if (nextInput) {
-                nextInput.focus();
-                nextInput.setSelectionRange(pos, pos);
+            if (isOverview) {
+                rerenderOverviewSection('publications', onTriggerSignal);
+                const nextInput = document.querySelector('#ov-publications .js-pub-search');
+                if (nextInput) {
+                    nextInput.focus();
+                    nextInput.setSelectionRange(pos, pos);
+                }
+            } else {
+                renderDrawer('publications', onTriggerSignal);
+                const nextInput = document.querySelector('#drawer-body .js-pub-search');
+                if (nextInput) {
+                    nextInput.focus();
+                    nextInput.setSelectionRange(pos, pos);
+                }
             }
         });
     }
@@ -1044,21 +1076,31 @@ function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
         btn.addEventListener('click', () => {
             state.pubFilter = btn.dataset.filter;
             sfx.click();
-            renderDrawer('publications', onTriggerSignal);
+            if (isOverview) rerenderOverviewSection('publications', onTriggerSignal);
+            else renderDrawer('publications', onTriggerSignal);
         });
     });
 
-    // Blog Kanban search, filter, tags & Markdown Reader
+    // Blog Kanban search, filter, tags & Markdown Reader (synced across Drawer & Overview)
     const blogSearch = container.querySelector('.js-blog-search');
     if (blogSearch) {
         blogSearch.addEventListener('input', (e) => {
             const pos = e.target.selectionStart;
             state.blogQuery = e.target.value;
-            renderDrawer('blog', onTriggerSignal);
-            const nextInput = document.querySelector('#drawer-body .js-blog-search');
-            if (nextInput) {
-                nextInput.focus();
-                nextInput.setSelectionRange(pos, pos);
+            if (isOverview) {
+                rerenderOverviewSection('blog', onTriggerSignal);
+                const nextInput = document.querySelector('#ov-blog .js-blog-search');
+                if (nextInput) {
+                    nextInput.focus();
+                    nextInput.setSelectionRange(pos, pos);
+                }
+            } else {
+                renderDrawer('blog', onTriggerSignal);
+                const nextInput = document.querySelector('#drawer-body .js-blog-search');
+                if (nextInput) {
+                    nextInput.focus();
+                    nextInput.setSelectionRange(pos, pos);
+                }
             }
         });
     }
@@ -1066,7 +1108,8 @@ function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
         btn.addEventListener('click', () => {
             state.blogSource = btn.dataset.src;
             sfx.click();
-            renderDrawer('blog', onTriggerSignal);
+            if (isOverview) rerenderOverviewSection('blog', onTriggerSignal);
+            else renderDrawer('blog', onTriggerSignal);
         });
     });
     container.querySelectorAll('.js-blog-tag').forEach((btn) => {
@@ -1074,13 +1117,17 @@ function wireDynamicContentEvents(container, sectionId, onTriggerSignal) {
             const tag = btn.dataset.tag;
             state.blogTag = state.blogTag === tag ? '' : tag;
             sfx.click();
-            renderDrawer('blog', onTriggerSignal);
+            if (isOverview) rerenderOverviewSection('blog', onTriggerSignal);
+            else renderDrawer('blog', onTriggerSignal);
         });
     });
-    container.querySelectorAll('.js-open-post').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const slug = btn.dataset.slug;
-            setActiveSection('blog', { postSlug: slug });
+    container.querySelectorAll('.js-open-post').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            // Allow native browser open-in-new-tab for Cmd/Ctrl/Shift/middle clicks
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            const slug = link.dataset.slug;
+            setActiveSection('blog', { postSlug: slug, push: true });
             sfx.open();
             renderDrawer('blog', onTriggerSignal);
         });
@@ -1121,16 +1168,18 @@ export function renderDrawer(sectionId, onTriggerSignal) {
 
     if (sectionId === 'projects') {
         startProjectPreviews();
-    } else {
+    } else if (state.viewMode !== 'overview') {
         stopProjectPreviews();
     }
 }
 
-export function closeDrawer() {
+export function closeDrawer({ updateHash = true } = {}) {
     document.getElementById('content-drawer')?.classList.add('hidden');
     document.getElementById('drawer-backdrop')?.classList.add('hidden');
-    stopProjectPreviews();
-    setActiveSection(null);
+    if (state.viewMode !== 'overview') {
+        stopProjectPreviews();
+    }
+    setActiveSection(null, { updateHash });
     document.querySelectorAll('.dock-btn').forEach((btn) => btn.classList.remove('active'));
     updateProximityPrompt();
 }
@@ -1163,7 +1212,7 @@ export function renderOverview(onTriggerSignal) {
                 (m) => `
             <section id="ov-${m.id}" class="overview-section-block">
                 <h2>${str.zoneIcons[m.id] || ''} ${escapeHtml(m.label)}</h2>
-                ${buildSectionHTML(m.id, { interactive: false })}
+                ${buildSectionHTML(m.id, { interactive: true, inOverview: true })}
             </section>
         `
             )
@@ -1188,14 +1237,14 @@ export function bindChromeControls({ onOpenZone, onCenterPlaza, onTriggerSignal,
         if (state.viewMode === 'world') return;
         sfx.click();
         setViewMode('world');
-        setActiveSection(null);
+        closeDrawer();
         renderChrome({ onOpenZone, onTriggerSignal });
     });
 
     document.getElementById('btn-mode-overview')?.addEventListener('click', () => {
         if (state.viewMode === 'overview') return;
         sfx.open();
-        closeDrawer();
+        closeDrawer({ updateHash: false });
         closeDiscoDialogue();
         setViewMode('overview');
         history.replaceState(null, '', '#overview');
@@ -1205,7 +1254,7 @@ export function bindChromeControls({ onOpenZone, onCenterPlaza, onTriggerSignal,
     document.getElementById('return-world-btn')?.addEventListener('click', () => {
         sfx.click();
         setViewMode('world');
-        setActiveSection(null);
+        closeDrawer();
         renderChrome({ onOpenZone, onTriggerSignal });
     });
 
@@ -1273,7 +1322,7 @@ export function bindChromeControls({ onOpenZone, onCenterPlaza, onTriggerSignal,
         if (!visibleIds.length) return;
         const idx = visibleIds.indexOf(state.activeSection);
         const prev = visibleIds[(idx - 1 + visibleIds.length) % visibleIds.length];
-        onOpenZone(prev);
+        onOpenZone(prev, { keepViewMode: true });
     });
 
     document.getElementById('drawer-next')?.addEventListener('click', () => {
@@ -1281,7 +1330,7 @@ export function bindChromeControls({ onOpenZone, onCenterPlaza, onTriggerSignal,
         if (!visibleIds.length) return;
         const idx = visibleIds.indexOf(state.activeSection);
         const next = visibleIds[(idx + 1) % visibleIds.length];
-        onOpenZone(next);
+        onOpenZone(next, { keepViewMode: true });
     });
 
     document.getElementById('disco-close')?.addEventListener('click', () => {
