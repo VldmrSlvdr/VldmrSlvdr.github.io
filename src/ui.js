@@ -3,7 +3,7 @@ import { PALETTES } from './world/palettes.js';
 import { LANDMARKS, PROP_POS } from './world/engine.js';
 import { drawCatchSprite } from './world/sprites.js';
 import { renderMarkdown } from './markdown.js';
-import { DIALOGUES, SKILL_META, FISH_CATEGORIES, FISH_CATALOG, roll2d6 } from './disco/dialogues.js';
+import { DIALOGUES, SKILL_META, FISH_CATEGORIES, FISH_CATALOG, CTHULHU_CATCH, PHONE_TRIAL_LORE, roll2d6 } from './disco/dialogues.js';
 import { sfx } from './audio.js';
 
 const UI_STRINGS = {
@@ -72,6 +72,8 @@ const UI_STRINGS = {
             kineema: '🚗 Click: Inspect Motor-Coupe "Kinema-7"',
             phasmid: '🌿 Click: Inspect Insular Reed-Walker',
             discoPost: '🪩 Click: Inspect Disco Ball & Unruly Necktie',
+            phoneBooth: '☎️ Click: Use Coastal Payphone Booth',
+            objectA: '🜂 Click: Speak with Object a',
             pond: '🎣 Click Fishing Sign / Press F: Go Fishing!',
             cat: '🐱 Click: Talk to Library Cat',
             prop: '⚡ Kick / Bounce!',
@@ -152,6 +154,8 @@ const UI_STRINGS = {
             kineema: '🚗 クリック: 「キネマ7号」を調べる',
             phasmid: '🌿 クリック: 水辺の葦の精霊虫を調べる',
             discoPost: '🪩 クリック: ミラーボールとうるさいネクタイを調べる',
+            phoneBooth: '☎️ クリック: 海辺の公衆電話ボックスを使う',
+            objectA: '🜂 クリック: 対象 a と話す',
             pond: '🎣 看板クリック / [F]キーで釣り！',
             cat: '🐱 クリック: 図書館の猫と話す',
             prop: '⚡ クリックで弾く！',
@@ -232,6 +236,8 @@ const UI_STRINGS = {
             kineema: '🚗 点击：检视「基内马-7」复古轿跑',
             phasmid: '🌿 点击：检视孤岛芦苇行者',
             discoPost: '🪩 点击：检视迪斯科球与躁动领带',
+            phoneBooth: '☎️ 点击：使用海畔公用电话亭',
+            objectA: '🜂 点击：与「对象 a」对话',
             pond: '🎣 点击钓鱼牌 / 按 [F] 钓鱼！',
             cat: '🐱 点击：与图书馆的猫对话',
             prop: '⚡ 点击弹飞它！',
@@ -850,15 +856,17 @@ export function syncWorldLabelPositions(camX, camY, pixelScale, hovered) {
     }
 
     if (propTipNode) {
-        if (hovered && ['orrery', 'coffee', 'portal', 'kineema', 'phasmid', 'discoPost', 'fishpost', 'pond', 'cat', 'prop'].includes(hovered.type)) {
+        if (hovered && ['orrery', 'coffee', 'portal', 'kineema', 'phasmid', 'discoPost', 'phoneBooth', 'objectA', 'fishpost', 'pond', 'cat', 'prop'].includes(hovered.type)) {
             let wx = PROP_POS.orrery.x;
-            let wy = PROP_POS.orrery.y - 84;
+            let wy = PROP_POS.orrery.y - 104;
             let tipKey = hovered.type;
             if (hovered.type === 'coffee') { wx = PROP_POS.coffee.x; wy = PROP_POS.coffee.y - 60; }
             else if (hovered.type === 'portal') { wx = PROP_POS.arch.x; wy = PROP_POS.arch.y - 110; }
             else if (hovered.type === 'kineema') { wx = PROP_POS.kineema.x; wy = PROP_POS.kineema.y - 62; }
             else if (hovered.type === 'phasmid') { wx = PROP_POS.phasmid.x; wy = PROP_POS.phasmid.y - 54; }
             else if (hovered.type === 'discoPost') { wx = PROP_POS.discoPost.x + 15; wy = PROP_POS.discoPost.y - 70; }
+            else if (hovered.type === 'phoneBooth') { wx = PROP_POS.phoneBooth.x; wy = PROP_POS.phoneBooth.y - 82; }
+            else if (hovered.type === 'objectA') { wx = PROP_POS.objectA.x; wy = PROP_POS.objectA.y - 86; }
             else if (hovered.type === 'fishpost') { wx = 696; wy = 324; tipKey = 'pond'; }
             else if (hovered.type === 'pond') { wx = 750; wy = 232; }
             else if (hovered.type === 'cat') { wx = PROP_POS.cat.x; wy = PROP_POS.cat.y - 42; }
@@ -887,9 +895,9 @@ export function syncWorldLabelPositions(camX, camY, pixelScale, hovered) {
     const fishBadge = document.getElementById('fish-badge');
     const fishCount = document.getElementById('fish-count');
     if (fishBadge && fishCount) {
-        if (state.fishCount > 0) {
+        if (state.fishCount > 0 || state.caughtIds.size > 0) {
             fishBadge.classList.remove('hidden');
-            fishCount.textContent = String(state.fishCount);
+            fishCount.textContent = `${state.caughtIds.size}/${FISH_CATALOG.length + 1}`;
         } else {
             fishBadge.classList.add('hidden');
         }
@@ -973,6 +981,12 @@ export function renderChrome({ onOpenZone, onTriggerSignal }) {
     }
     if (isDiscoOpen()) {
         refreshDiscoDialogueLang();
+    }
+    if (isFishDexOpen()) {
+        openFishDexModal();
+    }
+    if (isPhoneModalOpen()) {
+        renderPhoneScreen();
     }
 }
 
@@ -1348,6 +1362,25 @@ export function bindChromeControls({ onOpenZone, onCenterPlaza, onTriggerSignal,
         if (!tape || !choices) return;
         tape.scrollTo({ top: Math.max(0, choices.offsetTop - 10), behavior: 'smooth' });
     });
+
+    document.getElementById('fish-badge')?.addEventListener('click', () => {
+        sfx.open();
+        openFishDexModal();
+    });
+
+    document.getElementById('dex-close')?.addEventListener('click', () => {
+        sfx.close();
+        closeFishDexModal();
+    });
+
+    document.getElementById('fish-dex-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'fish-dex-modal') {
+            sfx.close();
+            closeFishDexModal();
+        }
+    });
+
+    bindPhoneModalEvents();
 }
 
 // ==========================================================================
@@ -1418,6 +1451,23 @@ function scrollDiscoTape(mode = 'preserve') {
     requestAnimationFrame(() => updateDiscoJumpButton());
 }
 
+export function formatFishDuration(totalSec, lang = state.lang || 'en') {
+    const sec = Math.max(1, Math.round(totalSec || 0));
+    const mins = Math.floor(sec / 60);
+    const rem = sec % 60;
+    if (lang === 'jp') return mins > 0 ? `${mins}分${rem}秒` : `${rem}秒`;
+    if (lang === 'cn') return mins > 0 ? `${mins} 分 ${rem} 秒` : `${rem} 秒`;
+    return mins > 0 ? `${mins}m ${String(rem).padStart(2, '0')}s` : `${rem}s`;
+}
+
+function interpolateDiscoText(text, lang) {
+    if (!text) return '';
+    return String(text)
+        .replace(/\{\{trials\}\}/g, String(state.fishCount || 0))
+        .replace(/\{\{time\}\}/g, formatFishDuration(state.fishTotalSeconds, lang))
+        .replace(/\{\{number\}\}/g, state.objectANumber || '000');
+}
+
 function renderDiscoLog() {
     const log = document.getElementById('disco-log');
     if (!log) return;
@@ -1429,7 +1479,7 @@ function renderDiscoLog() {
         if (ev.type === 'echo') {
             const echo = document.createElement('div');
             echo.className = 'disco-entry player-echo';
-            echo.textContent = `${dStr.you} — “${ev.label[lang] || ev.label.en}”`;
+            echo.textContent = `${dStr.you} — “${interpolateDiscoText(ev.label[lang] || ev.label.en, lang)}”`;
             log.appendChild(echo);
         } else if (ev.type === 'roll') {
             const strip = document.createElement('div');
@@ -1440,7 +1490,7 @@ function renderDiscoLog() {
             const line = ev.line;
             const p = document.createElement('div');
             p.className = 'disco-entry';
-            const text = line[lang] || line.en || '';
+            const text = interpolateDiscoText(line[lang] || line.en || '', lang);
             if (line.speaker && line.speaker !== 'narrator') {
                 const meta = SKILL_META[line.speaker];
                 const label = meta ? meta[lang] || meta.en : line.speaker.toUpperCase();
@@ -1493,7 +1543,7 @@ function renderDiscoChoices() {
             tagHtml = `<span class="disco-check-tag" style="color:${sm.color};">${escapeHtml(sName)}${dcText}</span>`;
         }
 
-        const label = choice.label[lang] || choice.label.en;
+        const label = interpolateDiscoText(choice.label[lang] || choice.label.en, lang);
         btn.innerHTML = `<span class="disco-choice-num">${idx + 1}.</span><span>${tagHtml}${escapeHtml(label)}</span>`;
         btn.addEventListener('click', () => selectDiscoChoice(idx));
         box.appendChild(btn);
@@ -1557,54 +1607,99 @@ export function openDiscoDialogue(objectId, onAction) {
 }
 
 // ==========================================================================
-// FISHING CATCH POPUP & 6-SECOND CUTE CTHULHU ELDRITCH GLITCH SEQUENCE
+// FISHING CATCH POPUP, COLLECTION LOG & 6-SECOND CUTE CTHULHU GLITCH
 // ==========================================================================
 let catchPopupOpen = false;
+let catchPopupOpenedAt = 0;
 let catchRaf = null;
 let glitchTimeout = null;
 let catchAgainCallback = null;
+let pendingCompleteAllCallback = null;
+let dexReplayMasterCallback = null;
 
 const CATCH_UI_I18N = {
     en: {
         again: 'Fish Again [F]',
         ok: 'Keep [ESC]',
+        dex: 'Collection',
         caught: 'Catch',
         discovered: 'discovered',
         stabilizing: '⚠ REALITY GLITCHING... STAND BY',
+        dexTitle: 'KOI POND COLLECTION',
+        dexSub: 'FIELD LOG',
+        statFound: 'DISCOVERED',
+        statTrials: 'TRIALS',
+        statTime: 'TIME FISHED',
+        lockedDesc: 'Cast your line at the Koi Pond to uncover this curiosity.',
+        masterBanner: '🏆 ALL 18 DISCOVERED! SHIVERS carries a thank-you note from Yifei.',
+        masterBtn: 'Read SHIVERS Thanks',
     },
     jp: {
         again: 'もう一度釣る [F]',
         ok: 'しまう [ESC]',
+        dex: '図鑑',
         caught: '釣果',
         discovered: '種類発見',
         stabilizing: '⚠ 現実がグリッチ中… まもなく収束します',
+        dexTitle: '錦鯉池の釣果図鑑',
+        dexSub: 'フィールド記録',
+        statFound: '発見数',
+        statTrials: '試行回数',
+        statTime: '釣り時間',
+        lockedDesc: '錦鯉の池で釣りをして、この不思議を見つけよう。',
+        masterBanner: '🏆 全18種コンプリート！戦慄（SHIVERS）が Yifei の感謝を伝えています。',
+        masterBtn: 'SHIVERS の感謝を読む',
     },
     cn: {
         again: '继续钓鱼 [F]',
         ok: '收下 [ESC]',
+        dex: '图鉴',
         caught: '第',
         discovered: '种图鉴已解锁',
         stabilizing: '⚠ 现实故障波动中… 即将触发特别事件',
+        dexTitle: '锦鲤池垂钓图鉴',
+        dexSub: '田野收集录',
+        statFound: '已发现',
+        statTrials: '垂钓次数',
+        statTime: '垂钓耗时',
+        lockedDesc: '在锦鲤池畔抛竿，打捞这件尚未发现的藏品。',
+        masterBanner: '🏆 全 18 种图鉴集齐！战栗（SHIVERS）为你带来了 Yifei 的谢意。',
+        masterBtn: '重温 SHIVERS 致谢对话',
     },
 };
+
+export function setFishMasterReplayHandler(fn) {
+    dexReplayMasterCallback = fn;
+}
 
 export function isCatchPopupOpen() {
     return catchPopupOpen;
 }
 
-export function closeCatchPopup() {
+export function isCatchPopupReadyForKey() {
+    return catchPopupOpen && performance.now() - catchPopupOpenedAt > 240;
+}
+
+export function closeCatchPopup({ runCompletion = true } = {}) {
     catchPopupOpen = false;
     document.getElementById('catch-popup')?.classList.add('hidden');
     if (catchRaf) {
         cancelAnimationFrame(catchRaf);
         catchRaf = null;
     }
+    if (runCompletion && pendingCompleteAllCallback) {
+        const cb = pendingCompleteAllCallback;
+        pendingCompleteAllCallback = null;
+        cb();
+    }
 }
 
-export function showCatchPopup(item, { onFishAgain, onAfterCthulhuGlitch } = {}) {
+export function showCatchPopup(item, { onFishAgain, onAfterCthulhuGlitch, justCompletedAll = false, onCompleteAll } = {}) {
     if (!item) return;
     catchPopupOpen = true;
+    catchPopupOpenedAt = performance.now();
     catchAgainCallback = onFishAgain || null;
+    pendingCompleteAllCallback = justCompletedAll && !item.isCthulhu ? onCompleteAll || null : null;
 
     const lang = state.lang || 'en';
     const cStr = CATCH_UI_I18N[lang] || CATCH_UI_I18N.en;
@@ -1619,8 +1714,6 @@ export function showCatchPopup(item, { onFishAgain, onAfterCthulhuGlitch } = {})
     const descEl = document.getElementById('catch-desc');
     const progEl = document.getElementById('catch-progress');
     const actionsEl = document.getElementById('catch-actions');
-    const againLbl = document.getElementById('catch-again-lbl');
-    const okLbl = document.getElementById('catch-ok-lbl');
     const canvas = document.getElementById('catch-canvas');
 
     card?.classList.toggle('eldritch', Boolean(item.isCthulhu));
@@ -1635,11 +1728,9 @@ export function showCatchPopup(item, { onFishAgain, onAfterCthulhuGlitch } = {})
     if (progEl) {
         progEl.textContent =
             lang === 'cn'
-                ? `${cStr.caught} ${state.fishCount} 次垂钓 · ${state.caughtIds.size}/${totalSpecies} ${cStr.discovered}`
-                : `${cStr.caught} #${state.fishCount} · ${state.caughtIds.size}/${totalSpecies} ${cStr.discovered}`;
+                ? `${cStr.caught} ${state.fishCount} 次垂钓 · ${state.caughtIds.size}/${totalSpecies} ${cStr.discovered} · ${formatFishDuration(state.fishTotalSeconds, lang)}`
+                : `${cStr.caught} #${state.fishCount} · ${state.caughtIds.size}/${totalSpecies} ${cStr.discovered} · ${formatFishDuration(state.fishTotalSeconds, lang)}`;
     }
-    if (againLbl) againLbl.textContent = cStr.again;
-    if (okLbl) okLbl.textContent = cStr.ok;
 
     // Animate enlarged crisp pixel sprite inside popup!
     if (catchRaf) cancelAnimationFrame(catchRaf);
@@ -1659,35 +1750,47 @@ export function showCatchPopup(item, { onFishAgain, onAfterCthulhuGlitch } = {})
     popup?.classList.remove('hidden');
 
     if (item.isCthulhu) {
-        // Hide normal close buttons during the 6-second eldritch glitch, then launch special Cthulhu dialogue!
         if (actionsEl) {
             actionsEl.innerHTML = `<span style="font-family:var(--font-pixel-cjk); font-size:12px; color:#52ffa8;">${escapeHtml(cStr.stabilizing)}</span>`;
         }
         triggerSixSecondGlitch(() => {
-            closeCatchPopup();
-            onAfterCthulhuGlitch?.();
+            closeCatchPopup({ runCompletion: false });
+            if (justCompletedAll && onCompleteAll) {
+                onCompleteAll();
+            } else {
+                onAfterCthulhuGlitch?.();
+            }
         });
     } else if (actionsEl) {
         actionsEl.innerHTML = `
             <button id="catch-fish-again" class="pixel-cta">🎣 <span>${escapeHtml(cStr.again)}</span></button>
+            <button id="catch-open-dex" class="pixel-cta secondary">📖 <span>${escapeHtml(cStr.dex)} (${state.caughtIds.size}/${totalSpecies})</span></button>
             <button id="catch-ok" class="pixel-cta secondary">✓ <span>${escapeHtml(cStr.ok)}</span></button>
         `;
         actionsEl.querySelector('#catch-fish-again')?.addEventListener('click', () => {
-            closeCatchPopup();
-            catchAgainCallback?.();
+            const hadCompletion = Boolean(pendingCompleteAllCallback);
+            closeCatchPopup({ runCompletion: true });
+            if (!hadCompletion) catchAgainCallback?.();
+        });
+        actionsEl.querySelector('#catch-open-dex')?.addEventListener('click', () => {
+            sfx.open();
+            const hadCompletion = Boolean(pendingCompleteAllCallback);
+            closeCatchPopup({ runCompletion: true });
+            if (!hadCompletion) openFishDexModal();
         });
         actionsEl.querySelector('#catch-ok')?.addEventListener('click', () => {
             sfx.click();
-            closeCatchPopup();
+            closeCatchPopup({ runCompletion: true });
         });
     }
 }
 
 export function triggerFishAgainFromPopup() {
-    if (!catchPopupOpen) return;
+    if (!isCatchPopupReadyForKey()) return;
     if (document.body.classList.contains('eldritch-glitch-active')) return;
-    closeCatchPopup();
-    catchAgainCallback?.();
+    const hadCompletion = Boolean(pendingCompleteAllCallback);
+    closeCatchPopup({ runCompletion: true });
+    if (!hadCompletion) catchAgainCallback?.();
 }
 
 function triggerSixSecondGlitch(onComplete) {
@@ -1701,4 +1804,348 @@ function triggerSixSecondGlitch(onComplete) {
         overlay?.classList.add('hidden');
         onComplete?.();
     }, 6000);
+}
+
+// ==========================================================================
+// FISHING COLLECTION LOG MODAL (#fish-dex-modal)
+// ==========================================================================
+let fishDexOpen = false;
+
+export function isFishDexOpen() {
+    return fishDexOpen;
+}
+
+export function closeFishDexModal() {
+    fishDexOpen = false;
+    document.getElementById('fish-dex-modal')?.classList.add('hidden');
+}
+
+export function openFishDexModal() {
+    const modal = document.getElementById('fish-dex-modal');
+    if (!modal) return;
+    fishDexOpen = true;
+    const lang = state.lang || 'en';
+    const cStr = CATCH_UI_I18N[lang] || CATCH_UI_I18N.en;
+    const allItems = [...FISH_CATALOG, CTHULHU_CATCH];
+    const total = allItems.length;
+    const found = state.caughtIds.size;
+
+    const titleEl = document.getElementById('dex-title');
+    const subEl = document.getElementById('dex-sub');
+    const statsEl = document.getElementById('dex-stats');
+    const bannerEl = document.getElementById('dex-master-banner');
+    const bodyEl = document.getElementById('dex-body');
+
+    if (titleEl) titleEl.textContent = cStr.dexTitle;
+    if (subEl) subEl.textContent = `${cStr.dexSub} · ${found} / ${total}`;
+
+    if (statsEl) {
+        statsEl.innerHTML = `
+            <div class="dex-stat-box"><span class="dex-stat-k">${escapeHtml(cStr.statFound)}</span><span class="dex-stat-v">${found} / ${total}</span></div>
+            <div class="dex-stat-box"><span class="dex-stat-k">${escapeHtml(cStr.statTrials)}</span><span class="dex-stat-v">${state.fishCount}</span></div>
+            <div class="dex-stat-box"><span class="dex-stat-k">${escapeHtml(cStr.statTime)}</span><span class="dex-stat-v">${escapeHtml(formatFishDuration(state.fishTotalSeconds, lang))}</span></div>
+        `;
+    }
+
+    if (bannerEl) {
+        if (found >= total) {
+            bannerEl.classList.remove('hidden');
+            bannerEl.innerHTML = `
+                <span>${escapeHtml(cStr.masterBanner)}</span>
+                <button id="dex-replay-master" class="pixel-cta">✨ ${escapeHtml(cStr.masterBtn)}</button>
+            `;
+            bannerEl.querySelector('#dex-replay-master')?.addEventListener('click', () => {
+                closeFishDexModal();
+                dexReplayMasterCallback?.();
+            });
+        } else {
+            bannerEl.classList.add('hidden');
+        }
+    }
+
+    if (bodyEl) {
+        const catOrder = ['fish', 'relic', 'academic', 'oddity', 'eldritch'];
+        bodyEl.innerHTML = catOrder
+            .map((catKey) => {
+                const cat = FISH_CATEGORIES[catKey];
+                const items = allItems.filter((i) => i.category === catKey);
+                const catFound = items.filter((i) => state.caughtIds.has(i.id)).length;
+                return `
+                    <div class="dex-cat-group">
+                        <div class="dex-cat-head" style="color:${cat.color};">
+                            <span>${cat.icon} ${escapeHtml(cat[lang] || cat.en)}</span>
+                            <span>${catFound} / ${items.length}</span>
+                        </div>
+                        <div class="dex-grid">
+                            ${items
+                                .map((it) => {
+                                    const unlocked = state.caughtIds.has(it.id);
+                                    const cnt = state.caughtCounts[it.id] || 0;
+                                    return `
+                                        <div class="dex-item ${unlocked ? '' : 'locked'} ${unlocked && it.isCthulhu ? 'eldritch-item' : ''}">
+                                            <div class="dex-thumb">
+                                                ${unlocked ? `<canvas width="40" height="40" data-fish-id="${escapeHtml(it.id)}"></canvas>` : '???'}
+                                            </div>
+                                            <div class="dex-item-info">
+                                                <div class="dex-item-top">
+                                                    <span class="dex-item-name">${unlocked ? escapeHtml(it[lang] || it.en) : '???'}</span>
+                                                    ${unlocked ? `<span class="dex-item-count">×${cnt}</span>` : ''}
+                                                </div>
+                                                <div class="dex-item-desc">${unlocked ? escapeHtml(it.desc?.[lang] || it.desc?.en || '') : escapeHtml(cStr.lockedDesc)}</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                })
+                                .join('')}
+                        </div>
+                    </div>
+                `;
+            })
+            .join('');
+
+        // Draw crisp pixel sprites for all unlocked items!
+        const pal = PALETTES[state.theme] || PALETTES.sinthome;
+        bodyEl.querySelectorAll('canvas[data-fish-id]').forEach((cv) => {
+            const it = allItems.find((x) => x.id === cv.dataset.fishId);
+            if (!it) return;
+            const ctx = cv.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            drawCatchSprite(ctx, cv.width / 2, cv.height / 2 + 2, it, 0.5, pal);
+        });
+    }
+
+    modal.classList.remove('hidden');
+}
+
+// ==========================================================================
+// COASTAL PAYPHONE BOOTH DIALER MODAL (#phone-modal) -> 9 CALLS = OBJECT a
+// ==========================================================================
+let phoneModalOpen = false;
+let phoneBuffer = '';
+let phoneCallbacks = { onRing: null, onSummonObjectA: null };
+
+const PHONE_UI_I18N = {
+    en: {
+        title: 'COASTAL PAYPHONE',
+        sub: 'EXCHANGE LINE · DIAL & REPEAT ANY NUMBER',
+        meter: 'SIGNAL RESONANCE',
+        call: 'Call',
+        redial: 'Redial',
+        clear: 'Clear',
+        emptyHint: 'Tap a number on the keypad—then call it again, and again.',
+        dialing: 'DIALING',
+        enterNum: 'Tap at least one digit first.',
+    },
+    jp: {
+        title: '海辺の公衆電話',
+        sub: '交換回線・好きな番号を押してかけてみよう',
+        meter: '反復の共鳴',
+        call: '発信',
+        redial: 'リダイヤル',
+        clear: '消去',
+        emptyHint: '好きな番号を押し、繰り返し同じ番号へかけてみてください。',
+        dialing: '発信中',
+        enterNum: 'まずは数字を1桁以上押してください。',
+    },
+    cn: {
+        title: '海畔公用电话亭',
+        sub: '交换专线 · 按下任意号码并反复拨打',
+        meter: '重拨共鸣',
+        call: '拨号',
+        redial: '重拨',
+        clear: '清除',
+        emptyHint: '点击按键输入任意号码——然后试着一次又一次地重拨它。',
+        dialing: '正在拨号',
+        enterNum: '请先输入至少一位数字。',
+    },
+};
+
+export function isPhoneModalOpen() {
+    return phoneModalOpen;
+}
+
+export function closePhoneModal() {
+    phoneModalOpen = false;
+    document.getElementById('phone-modal')?.classList.add('hidden');
+}
+
+function renderPhoneScreen() {
+    const lang = state.lang || 'en';
+    const pStr = PHONE_UI_I18N[lang] || PHONE_UI_I18N.en;
+    const disp = document.getElementById('phone-display');
+    const meterLbl = document.getElementById('phone-meter-lbl');
+    const dotsEl = document.getElementById('phone-meter-dots');
+    const titleEl = document.getElementById('phone-title');
+    const subEl = document.getElementById('phone-sub');
+    const callLbl = document.getElementById('phone-call-lbl');
+    const redialLbl = document.getElementById('phone-redial-lbl');
+    const clearLbl = document.getElementById('phone-clear-lbl');
+
+    if (titleEl) titleEl.textContent = pStr.title;
+    if (subEl) subEl.textContent = pStr.sub;
+    if (meterLbl) meterLbl.textContent = pStr.meter;
+    if (callLbl) callLbl.textContent = pStr.call;
+    if (redialLbl) redialLbl.textContent = pStr.redial;
+    if (clearLbl) clearLbl.textContent = pStr.clear;
+
+    const shown = phoneBuffer || state.phoneLastNumber || '';
+    if (disp) disp.textContent = phoneBuffer || (state.phoneLastNumber ? `[${state.phoneLastNumber}]` : '_');
+
+    const count = shown ? Math.min(9, state.phoneNumberCounts[shown] || 0) : 0;
+    if (dotsEl) {
+        dotsEl.textContent = '●'.repeat(count) + '○'.repeat(9 - count);
+    }
+}
+
+function appendPhoneLogEntry(headerText, loreItem) {
+    const log = document.getElementById('phone-log');
+    if (!log) return;
+    const lang = state.lang || 'en';
+    if (headerText) {
+        const h = document.createElement('div');
+        h.className = 'phone-log-entry ring-head';
+        h.textContent = headerText;
+        log.appendChild(h);
+    }
+    if (loreItem) {
+        const p = document.createElement('div');
+        p.className = 'phone-log-entry';
+        const meta = SKILL_META[loreItem.speaker];
+        const sLabel = meta ? meta[lang] || meta.en : (loreItem.speaker || '').toUpperCase();
+        const color = meta?.color || '#d9934c';
+        const text = loreItem[lang] || loreItem.en || '';
+        p.innerHTML = `<span class="disco-speaker-name" style="color:${color};">${escapeHtml(sLabel)} —</span>${escapeHtml(text)}`;
+        log.appendChild(p);
+    }
+    log.scrollTop = log.scrollHeight;
+}
+
+function placePhoneCall(isRedial = false) {
+    const lang = state.lang || 'en';
+    const pStr = PHONE_UI_I18N[lang] || PHONE_UI_I18N.en;
+    if (isRedial && !phoneBuffer && state.phoneLastNumber) {
+        phoneBuffer = state.phoneLastNumber;
+    }
+    const num = (phoneBuffer || state.phoneLastNumber || '').trim();
+    if (!num) {
+        sfx.click();
+        appendPhoneLogEntry(`⚠ ${pStr.enterNum}`, null);
+        return;
+    }
+
+    const prevLast = state.phoneLastNumber;
+    state.phoneLastNumber = num;
+    phoneBuffer = num;
+    const prevCount = state.phoneNumberCounts[num] || 0;
+    const count = prevCount + 1;
+    state.phoneNumberCounts[num] = count;
+    state.phoneTotalCalls += 1;
+
+    renderPhoneScreen();
+    phoneCallbacks.onRing?.();
+
+    // 9th call to the same number summons Object a!
+    if (count === 9) {
+        state.objectAManifested = true;
+        state.objectANumber = num;
+        sfx.goddessChime();
+        closePhoneModal();
+        phoneCallbacks.onSummonObjectA?.(num);
+        return;
+    }
+
+    sfx.phoneRing();
+    if (count > 9) {
+        appendPhoneLogEntry(`☎ ${pStr.dialing} ${num} (#${count})`, PHONE_TRIAL_LORE.post9);
+        return;
+    }
+
+    const switchedNumber = prevLast && prevLast !== num && prevCount === 0;
+    const lore = switchedNumber ? PHONE_TRIAL_LORE.switched : PHONE_TRIAL_LORE.steps[Math.min(count - 1, PHONE_TRIAL_LORE.steps.length - 1)];
+    appendPhoneLogEntry(`☎ ${pStr.dialing} ${num} · (${count}/9)`, lore);
+}
+
+export function handlePhoneKey(key) {
+    if (!phoneModalOpen) return false;
+    if (/^[0-9*#]$/.test(key)) {
+        if (phoneBuffer.length < 14) {
+            phoneBuffer += key;
+            sfx.dtmf(key);
+            renderPhoneScreen();
+        }
+        return true;
+    }
+    if (key === 'Backspace') {
+        phoneBuffer = phoneBuffer.slice(0, -1);
+        sfx.click();
+        renderPhoneScreen();
+        return true;
+    }
+    if (key === 'Enter') {
+        placePhoneCall(false);
+        return true;
+    }
+    if (key === 'Escape') {
+        sfx.close();
+        closePhoneModal();
+        return true;
+    }
+    return false;
+}
+
+function bindPhoneModalEvents() {
+    document.getElementById('phone-close')?.addEventListener('click', () => {
+        sfx.close();
+        closePhoneModal();
+    });
+    document.getElementById('phone-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'phone-modal') {
+            sfx.close();
+            closePhoneModal();
+        }
+    });
+    document.querySelectorAll('#phone-keypad .phone-key').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const d = btn.dataset.digit;
+            if (!d || phoneBuffer.length >= 14) return;
+            phoneBuffer += d;
+            sfx.dtmf(d);
+            renderPhoneScreen();
+        });
+    });
+    document.getElementById('phone-back')?.addEventListener('click', () => {
+        phoneBuffer = phoneBuffer.slice(0, -1);
+        sfx.click();
+        renderPhoneScreen();
+    });
+    document.getElementById('phone-clear-btn')?.addEventListener('click', () => {
+        phoneBuffer = '';
+        sfx.click();
+        renderPhoneScreen();
+    });
+    document.getElementById('phone-call-btn')?.addEventListener('click', () => placePhoneCall(false));
+    document.getElementById('phone-redial-btn')?.addEventListener('click', () => placePhoneCall(true));
+}
+
+export function openPhoneModal({ onRing, onSummonObjectA } = {}) {
+    closeDrawer();
+    closeDiscoDialogue();
+    phoneCallbacks = { onRing: onRing || null, onSummonObjectA: onSummonObjectA || null };
+    phoneModalOpen = true;
+    if (!phoneBuffer && state.phoneLastNumber) {
+        phoneBuffer = state.phoneLastNumber;
+    }
+    const log = document.getElementById('phone-log');
+    const lang = state.lang || 'en';
+    const pStr = PHONE_UI_I18N[lang] || PHONE_UI_I18N.en;
+    if (log && !log.children.length) {
+        const hint = document.createElement('div');
+        hint.className = 'phone-log-entry';
+        hint.style.color = '#9bb5ac';
+        hint.textContent = pStr.emptyHint;
+        log.appendChild(hint);
+    }
+    renderPhoneScreen();
+    document.getElementById('phone-modal')?.classList.remove('hidden');
+    sfx.open();
 }

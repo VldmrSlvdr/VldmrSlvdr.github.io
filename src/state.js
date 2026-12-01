@@ -7,6 +7,21 @@ export const ZONES = ['profile', 'projects', 'publications', 'blog', 'contact'];
 const savedTheme = localStorage.getItem('yl_theme');
 const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'sinthome';
 
+function loadFishStats() {
+    try {
+        const raw = localStorage.getItem('yl_fish_stats');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+    } catch {
+        // ignore storage errors
+    }
+    return null;
+}
+
+const savedFish = loadFishStats();
+const initialCaughtCounts = savedFish?.caughtCounts && typeof savedFish.caughtCounts === 'object' ? savedFish.caughtCounts : {};
+
 export const state = {
     lang: LANGUAGES.includes(localStorage.getItem('yl_lang')) ? localStorage.getItem('yl_lang') : 'en',
     theme: initialTheme,
@@ -16,10 +31,18 @@ export const state = {
     soundEnabled: localStorage.getItem('yl_sound') !== 'false',
     caffeineBoost: 0,
     coffeeCount: 0,
-    fishCount: 0,
-    caughtIds: new Set(),
-    cthulhuMet: false,
+    fishCount: Number(savedFish?.fishCount) || 0,
+    fishTotalSeconds: Number(savedFish?.fishTotalSeconds) || 0,
+    caughtCounts: initialCaughtCounts,
+    caughtIds: new Set(Object.keys(initialCaughtCounts)),
+    cthulhuMet: Boolean(savedFish?.cthulhuMet || initialCaughtCounts['cute-cthulhu']),
+    fishMasterTriggered: Boolean(savedFish?.fishMasterTriggered),
     fishingState: 'idle', // 'idle' | 'waiting' | 'bite' | 'caught'
+    phoneNumberCounts: {},
+    phoneTotalCalls: 0,
+    phoneLastNumber: '',
+    objectAManifested: false,
+    objectANumber: '',
     heroLevel: Math.floor(Math.random() * 100) + 1,
     contentData: {},
     postsData: [],
@@ -31,6 +54,23 @@ export const state = {
     blogQuery: '',
     welcomeDismissed: false,
 };
+
+export function saveFishStats() {
+    try {
+        localStorage.setItem(
+            'yl_fish_stats',
+            JSON.stringify({
+                fishCount: state.fishCount,
+                fishTotalSeconds: Math.round(state.fishTotalSeconds * 10) / 10,
+                caughtCounts: state.caughtCounts,
+                cthulhuMet: state.cthulhuMet,
+                fishMasterTriggered: state.fishMasterTriggered,
+            })
+        );
+    } catch {
+        // ignore storage quota issues
+    }
+}
 
 const listeners = new Set();
 

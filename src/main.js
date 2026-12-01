@@ -21,7 +21,16 @@ import {
     showCatchPopup,
     closeCatchPopup,
     isCatchPopupOpen,
+    isCatchPopupReadyForKey,
     triggerFishAgainFromPopup,
+    openFishDexModal,
+    closeFishDexModal,
+    isFishDexOpen,
+    setFishMasterReplayHandler,
+    openPhoneModal,
+    closePhoneModal,
+    isPhoneModalOpen,
+    handlePhoneKey,
 } from './ui.js';
 
 let engine = null;
@@ -133,17 +142,37 @@ document.addEventListener('DOMContentLoaded', async () => {
         else if (action === 'discoSpin') engine?.triggerDiscoSpin();
         else if (action === 'cthulhuSparkle') engine?.triggerCthulhuSparkle();
         else if (action === 'cthulhuCoffee') engine?.triggerCthulhuCoffee();
+        else if (action === 'fishMasterBurst') engine?.triggerFishMasterBurst();
+        else if (action === 'objectASparkle') engine?.triggerObjectABurst();
+        else if (action === 'objectABlessing') engine?.triggerObjectABlessing();
     };
+
+    const launchFishMasterEvent = () => {
+        engine?.triggerFishMasterBurst();
+        openDiscoDialogue('fish_master', runDiscoAction);
+    };
+    setFishMasterReplayHandler(launchFishMasterEvent);
 
     engine = new PixelWorldEngine(canvas, minimap, {
         onOpenZone: (id) => openZone(id),
         onInspectObject: (objectId) => {
             openDiscoDialogue(objectId, runDiscoAction);
         },
-        onCatchFish: (item) => {
+        onOpenPhoneBooth: () => {
+            openPhoneModal({
+                onRing: () => engine?.triggerPhoneRing(),
+                onSummonObjectA: () => {
+                    engine?.triggerObjectABurst();
+                    openDiscoDialogue('object_a', runDiscoAction);
+                },
+            });
+        },
+        onCatchFish: (item, { justCompletedAll = false } = {}) => {
             showCatchPopup(item, {
                 onFishAgain: () => engine?.startFishing(),
                 onAfterCthulhuGlitch: () => openDiscoDialogue('cthulhu', runDiscoAction),
+                justCompletedAll,
+                onCompleteAll: launchFishMasterEvent,
             });
         },
         onPlayerMove: () => {
@@ -193,8 +222,23 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (e.key === 'Escape') document.activeElement.blur();
             return;
         }
+        if (isPhoneModalOpen()) {
+            if (handlePhoneKey(e.key)) {
+                e.preventDefault();
+            }
+            return;
+        }
+        if (isFishDexOpen()) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                sfx.close();
+                closeFishDexModal();
+            }
+            return;
+        }
         if (isCatchPopupOpen()) {
             if (document.body.classList.contains('eldritch-glitch-active')) return;
+            if (!isCatchPopupReadyForKey()) return;
             if (e.key.toLowerCase() === 'f') {
                 e.preventDefault();
                 triggerFishAgainFromPopup();

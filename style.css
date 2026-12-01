@@ -1934,6 +1934,374 @@ html[data-theme='parchment'] .filter-pill.active {
     margin-top: 4px;
 }
 
+.fish-chip {
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+}
+
+.fish-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-gold);
+}
+
+/* --- Fishing Collection Log Modal (#fish-dex-modal) --- */
+.dex-card {
+    width: min(740px, 100%);
+    max-height: min(84dvh, 680px);
+    background: var(--ui-bg-solid);
+    border: 3px solid var(--ui-border-strong);
+    border-top: 5px solid var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--ui-outline), 0 18px 46px rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: toast-pop 0.18s ease;
+}
+
+.dex-header,
+.phone-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--ui-border);
+    background: var(--ui-surface);
+}
+
+.dex-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dex-icon {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: var(--ui-bg);
+    border: 2px solid var(--accent-gold);
+    flex-shrink: 0;
+}
+
+.dex-title {
+    font-family: var(--font-pixel-cjk);
+    font-size: 16px;
+    color: var(--ui-text);
+    letter-spacing: 0.05em;
+}
+
+.dex-sub {
+    font-family: var(--font-pixel);
+    font-size: 9.5px;
+    color: var(--accent-gold);
+    margin-top: 2px;
+}
+
+.dex-stats {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.dex-stat-box {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    padding: 7px 10px;
+    text-align: center;
+}
+
+.dex-stat-k {
+    display: block;
+    font-family: var(--font-pixel-cjk);
+    font-size: 10px;
+    color: var(--ui-text-muted);
+}
+
+.dex-stat-v {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: var(--accent-cyan);
+    margin-top: 2px;
+}
+
+.dex-master-banner {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, rgba(246, 216, 112, 0.16), rgba(140, 230, 115, 0.14));
+    border-bottom: 2px solid #f6d870;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--font-pixel-cjk);
+    font-size: 12.5px;
+    color: #f6d870;
+}
+
+.dex-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dex-cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-pixel-cjk);
+    font-size: 12px;
+    padding: 4px 9px;
+    background: var(--ui-surface);
+    border-left: 4px solid currentColor;
+    margin-bottom: 8px;
+}
+
+.dex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 9px;
+}
+
+.dex-item {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    padding: 9px 10px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.dex-item.locked {
+    opacity: 0.62;
+    border-style: dashed;
+}
+
+.dex-item.eldritch-item {
+    border-color: #52ffa8;
+    box-shadow: inset 0 0 0 1px rgba(82, 255, 168, 0.25);
+}
+
+.dex-thumb {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #0b1113;
+    border: 1px solid var(--ui-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: var(--ui-text-muted);
+}
+
+.dex-thumb canvas {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.dex-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dex-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.dex-item-name {
+    font-family: var(--font-pixel-cjk);
+    font-size: 12.5px;
+    color: var(--ui-text);
+    line-height: 1.3;
+}
+
+.dex-item-count {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+}
+
+.dex-item-desc {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ui-text-muted);
+    margin-top: 3px;
+}
+
+/* --- Coastal Payphone Booth Dialer Modal (#phone-modal) --- */
+.phone-card {
+    width: min(410px, 100%);
+    max-height: min(88dvh, 650px);
+    background: linear-gradient(180deg, #1a1716 0%, #111517 100%);
+    color: #f0e7cf;
+    border: 3px solid #c95349;
+    border-top: 5px solid #f6d870;
+    box-shadow: 0 0 0 3px #070a0b, 0 18px 46px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: toast-pop 0.18s ease;
+}
+
+.phone-screen {
+    margin: 12px 14px 8px;
+    padding: 10px 12px;
+    background: #091210;
+    border: 2px solid #3c544e;
+    box-shadow: inset 0 0 14px rgba(140, 230, 115, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.phone-lcd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.phone-display {
+    font-family: var(--font-pixel);
+    font-size: 19px;
+    letter-spacing: 0.12em;
+    color: #8ce673;
+    min-height: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.phone-mini-btn {
+    background: #182320;
+    border: 1px solid #4d6b62;
+    color: #f0e7cf;
+    font-family: var(--font-pixel-cjk);
+    font-size: 13px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.phone-mini-btn:hover {
+    border-color: #f6d870;
+    color: #f6d870;
+}
+
+.phone-meter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-pixel-cjk);
+    font-size: 10px;
+    color: #9bb5ac;
+}
+
+.phone-meter-dots {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #f6d870;
+}
+
+.phone-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    padding: 6px 14px 10px;
+}
+
+.phone-key {
+    min-height: 40px;
+    background: #232a2c;
+    border: 2px solid #485759;
+    box-shadow: 0 3px 0 #090c0d;
+    color: #f0e7cf;
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.06s, border-color 0.1s, background 0.1s;
+}
+
+.phone-key:hover {
+    border-color: #f6d870;
+    background: #2d3638;
+    color: #fff6cc;
+}
+
+.phone-key:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #090c0d;
+}
+
+.phone-actions {
+    display: flex;
+    gap: 8px;
+    padding: 2px 14px 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.phone-log {
+    flex: 1;
+    min-height: 82px;
+    max-height: 175px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 14px 14px;
+    padding: 10px 12px;
+    background: #0d1214;
+    border: 1px solid #354242;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.phone-log-entry {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: #ece4ce;
+    animation: toast-pop 0.16s ease;
+}
+
+.phone-log-entry.ring-head {
+    font-family: var(--font-pixel-cjk);
+    font-size: 11px;
+    color: #8ce673;
+    border-top: 1px dashed rgba(240, 231, 207, 0.14);
+    padding-top: 6px;
+}
+
+.phone-log-entry.ring-head:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
 /* 6-Second Full-Screen Eldritch Glitch Effect */
 .eldritch-glitch {
     position: fixed;

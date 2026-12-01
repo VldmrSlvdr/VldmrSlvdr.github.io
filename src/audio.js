@@ -124,4 +124,27 @@ export const sfx = {
         // Cute tiny Cthulhu squeak right as the 6s glitch resolves
         playTone(740, { type: 'sine', duration: 0.12, gain: 0.05, delay: 5.75, slideTo: 1080 });
     },
+    dtmf(digit) {
+        const rows = { '1': 697, '2': 697, '3': 697, '4': 770, '5': 770, '6': 770, '7': 852, '8': 852, '9': 852, '*': 941, '0': 941, '#': 941 };
+        const cols = { '1': 1209, '4': 1209, '7': 1209, '*': 1209, '2': 1336, '5': 1336, '8': 1336, '0': 1336, '3': 1477, '6': 1477, '9': 1477, '#': 1477 };
+        const r = rows[String(digit)] || 697;
+        const c = cols[String(digit)] || 1209;
+        playTone(r, { type: 'sine', duration: 0.09, gain: 0.045 });
+        playTone(c, { type: 'sine', duration: 0.09, gain: 0.045 });
+    },
+    phoneRing() {
+        // Classic coastal payphone twin ringback cadence (440Hz + 480Hz)
+        [0, 0.24].forEach((d) => {
+            playTone(440, { type: 'sine', duration: 0.16, gain: 0.036, delay: d });
+            playTone(480, { type: 'sine', duration: 0.16, gain: 0.034, delay: d });
+        });
+    },
+    goddessChime() {
+        // Zelda Great-Fairy / Celestial Goddess luminous harp cascade
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98, 2093.0];
+        notes.forEach((n, i) => {
+            playTone(n, { type: 'sine', duration: 0.42, gain: 0.048, delay: i * 0.085 });
+            playTone(n * 0.5, { type: 'triangle', duration: 0.36, gain: 0.022, delay: i * 0.085 + 0.02 });
+        });
+    },
 };

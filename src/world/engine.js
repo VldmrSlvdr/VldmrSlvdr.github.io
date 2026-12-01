@@ -25,8 +25,10 @@ import {
     drawCouprisKineema,
     drawPhasmid,
     drawDiscoPost,
+    drawPhoneBooth,
+    drawObjectAGoddess,
 } from './sprites.js';
-import { state, cycleTheme } from '../state.js';
+import { state, cycleTheme, saveFishStats } from '../state.js';
 import { FISH_CATALOG, CTHULHU_CATCH } from '../disco/dialogues.js';
 import { sfx } from '../audio.js';
 
@@ -102,6 +104,8 @@ export const PROP_POS = {
     kineema: { x: 365, y: 695 },
     phasmid: { x: 866, y: 266 },
     discoPost: { x: 598, y: 586 },
+    phoneBooth: { x: 528, y: 696 },
+    objectA: { x: 572, y: 696 },
 };
 
 const STATIC_COLLIDERS = [
@@ -111,6 +115,7 @@ const STATIC_COLLIDERS = [
     { x: PROP_POS.arch.x + 48, y: PROP_POS.arch.y - 12, w: 22, h: 14 },
     { x: PROP_POS.dna.x - 16, y: PROP_POS.dna.y - 14, w: 34, h: 16 },
     { x: PROP_POS.kineema.x - 46, y: PROP_POS.kineema.y - 22, w: 92, h: 26 },
+    { x: PROP_POS.phoneBooth.x - 17, y: PROP_POS.phoneBooth.y - 16, w: 34, h: 18 },
 ];
 
 const TREES_INIT = [
@@ -185,6 +190,7 @@ export class PixelWorldEngine {
         this.radioPulse = 0;
         this.phasmidGlow = 0;
         this.discoSpin = 0;
+        this.phoneRingPulse = 0;
         this.fishing = {
             phase: 'idle', // 'idle' | 'waiting' | 'bite' | 'caught'
             timer: 0,
@@ -423,6 +429,8 @@ export class PixelWorldEngine {
             if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
             if (!document.getElementById('catch-popup')?.classList.contains('hidden')) return;
             if (!document.getElementById('disco-column')?.classList.contains('hidden')) return;
+            if (!document.getElementById('fish-dex-modal')?.classList.contains('hidden')) return;
+            if (!document.getElementById('phone-modal')?.classList.contains('hidden')) return;
 
             const k = e.key.toLowerCase();
             if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
@@ -441,39 +449,59 @@ export class PixelWorldEngine {
             } else if ((k === 'f' || k === 'e' || k === ' ' || k === 'enter') && !state.activeSection) {
                 if (this.fishing.phase === 'bite') {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.reelInCatch();
                 } else if (this.fishing.phase === 'waiting' && k === 'f') {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.cancelFishing();
                 } else if (k === 'f' && this.isNear(FISH_SPOT.x, FISH_SPOT.y, 68)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.startFishing();
                 } else if (state.nearbyZone && k !== 'f') {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onOpenZone?.(state.nearbyZone);
                 } else if (this.isNear(FISH_SPOT.x, FISH_SPOT.y, 52)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.startFishing();
+                } else if (this.isNear(PROP_POS.phoneBooth.x, PROP_POS.phoneBooth.y, 64)) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    this.callbacks.onOpenPhoneBooth?.();
+                } else if (state.objectAManifested && this.isNear(PROP_POS.objectA.x, PROP_POS.objectA.y, 64)) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    this.callbacks.onInspectObject?.('object_a');
                 } else if (this.isNear(PROP_POS.coffee.x, PROP_POS.coffee.y, 64)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('coffee');
                 } else if (this.isNear(PROP_POS.orrery.x, PROP_POS.orrery.y, 74)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('orrery');
                 } else if (this.isNear(this.cat.x, this.cat.y, 64)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('cat');
                 } else if (this.isNear(PROP_POS.kineema.x, PROP_POS.kineema.y, 90)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('kineema');
                 } else if (this.isNear(PROP_POS.phasmid.x, PROP_POS.phasmid.y, 68)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('phasmid');
                 } else if (this.isNear(PROP_POS.discoPost.x, PROP_POS.discoPost.y, 64)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('discoPost');
                 } else if (this.isNear(PROP_POS.arch.x, PROP_POS.arch.y, 74)) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.callbacks.onInspectObject?.('portal');
                 }
             }
@@ -572,6 +600,10 @@ export class PixelWorldEngine {
             found = { type: 'phasmid' };
         } else if (!found && Math.hypot(wx - (PROP_POS.discoPost.x + 6), wy - (PROP_POS.discoPost.y - 34)) < 30 + touchPad) {
             found = { type: 'discoPost' };
+        } else if (!found && wx >= PROP_POS.phoneBooth.x - 18 - touchPad && wx <= PROP_POS.phoneBooth.x + 18 + touchPad && wy >= PROP_POS.phoneBooth.y - 62 - touchPad && wy <= PROP_POS.phoneBooth.y + 6 + touchPad) {
+            found = { type: 'phoneBooth' };
+        } else if (!found && state.objectAManifested && Math.hypot(wx - PROP_POS.objectA.x, wy - (PROP_POS.objectA.y - 30)) < 26 + touchPad) {
+            found = { type: 'objectA' };
         } else if (!found && Math.hypot(wx - (POND.x + 42), wy - (POND.y + POND.h + 2)) < 24 + touchPad) {
             found = { type: 'fishpost' };
         } else if (!found && wx >= POND.x - 4 && wx <= POND.x + POND.w + 4 && wy >= POND.y - 4 && wy <= POND.y + POND.h + 4 && this.fishing.phase !== 'idle') {
@@ -614,6 +646,16 @@ export class PixelWorldEngine {
             phasmid: [PROP_POS.phasmid.x + 14, PROP_POS.phasmid.y + 20],
             discoPost: [PROP_POS.discoPost.x + 16, PROP_POS.discoPost.y + 18],
         };
+        if (h?.type === 'phoneBooth') {
+            this.walkTo(PROP_POS.phoneBooth.x, PROP_POS.phoneBooth.y + 24);
+            this.callbacks.onOpenPhoneBooth?.();
+            return;
+        }
+        if (h?.type === 'objectA' && state.objectAManifested) {
+            this.walkTo(PROP_POS.objectA.x + 10, PROP_POS.objectA.y + 24);
+            this.callbacks.onInspectObject?.('object_a');
+            return;
+        }
         if (h && inspectTargets[h.type]) {
             const [tx, ty] = inspectTargets[h.type];
             this.walkTo(tx, ty);
@@ -726,12 +768,27 @@ export class PixelWorldEngine {
         if (!state.cthulhuMet && state.fishCount >= 4) {
             item = CTHULHU_CATCH;
             state.cthulhuMet = true;
-        } else if (state.cthulhuMet && Math.random() < 0.08) {
+        } else if (state.cthulhuMet && Math.random() < 0.06) {
             item = CTHULHU_CATCH;
         } else {
-            item = FISH_CATALOG[Math.floor(Math.random() * FISH_CATALOG.length)];
+            // Gently weight undiscovered items (2.8x) so players can realistically reach 18/18!
+            const weighted = FISH_CATALOG.map((entry) => ({
+                entry,
+                w: state.caughtIds.has(entry.id) ? 1 : 2.8,
+            }));
+            const totalW = weighted.reduce((acc, x) => acc + x.w, 0);
+            let r = Math.random() * totalW;
+            item = FISH_CATALOG[0];
+            for (const x of weighted) {
+                r -= x.w;
+                if (r <= 0) {
+                    item = x.entry;
+                    break;
+                }
+            }
         }
 
+        const totalSpecies = FISH_CATALOG.length + 1;
         this.fishing.phase = 'caught';
         this.fishing.timer = item.isCthulhu ? 2.4 : 1.45;
         this.fishing.catchItem = item;
@@ -739,6 +796,14 @@ export class PixelWorldEngine {
         state.fishingState = 'caught';
         state.fishCount += 1;
         state.caughtIds.add(item.id);
+        state.caughtCounts[item.id] = (state.caughtCounts[item.id] || 0) + 1;
+
+        const justCompletedAll = state.caughtIds.size >= totalSpecies && !state.fishMasterTriggered;
+        if (justCompletedAll) {
+            state.fishMasterTriggered = true;
+        }
+        saveFishStats();
+
         this.spawnBurst(this.fishing.bobberX, this.fishing.bobberY, item.color, item.isCthulhu ? 26 : 14);
         if (item.isCthulhu) {
             sfx.eldritchGlitch();
@@ -749,8 +814,32 @@ export class PixelWorldEngine {
             state.caffeineBoost = 12;
             state.coffeeCount += 1;
         }
-        this.callbacks.onCatchFish?.(item);
+        this.callbacks.onCatchFish?.(item, { justCompletedAll });
         this.callbacks.onFishingChange?.('caught');
+    }
+
+    triggerFishMasterBurst() {
+        this.spawnBurst(this.player.x, this.player.y - 24, '#f6d870', 22);
+        this.spawnBurst(POND.x + POND.w / 2, POND.y + POND.h / 2, '#c4e684', 20);
+        sfx.goddessChime();
+    }
+
+    triggerPhoneRing() {
+        this.phoneRingPulse = 1.6;
+        this.spawnBurst(PROP_POS.phoneBooth.x, PROP_POS.phoneBooth.y - 56, '#f6d870', 8);
+    }
+
+    triggerObjectABurst() {
+        this.phoneRingPulse = 2.4;
+        this.spawnBurst(PROP_POS.objectA.x, PROP_POS.objectA.y - 36, '#f6d870', 24);
+        this.spawnBurst(PROP_POS.objectA.x, PROP_POS.objectA.y - 24, '#8ce673', 18);
+        sfx.goddessChime();
+    }
+
+    triggerObjectABlessing() {
+        this.spawnBurst(PROP_POS.objectA.x, PROP_POS.objectA.y - 36, '#f6d870', 20);
+        this.spawnBurst(this.player.x, this.player.y - 26, '#fff6b0', 20);
+        sfx.goddessChime();
     }
 
     triggerCthulhuSparkle() {
@@ -863,6 +952,10 @@ export class PixelWorldEngine {
         if (this.radioPulse > 0) this.radioPulse = Math.max(0, this.radioPulse - dt);
         if (this.phasmidGlow > 0) this.phasmidGlow = Math.max(0, this.phasmidGlow - dt);
         if (this.discoSpin > 0) this.discoSpin = Math.max(0, this.discoSpin - dt);
+        if (this.phoneRingPulse > 0) this.phoneRingPulse = Math.max(0, this.phoneRingPulse - dt);
+        if (this.fishing.phase !== 'idle') {
+            state.fishTotalSeconds += dt;
+        }
 
         let dx = 0;
         let dy = 0;
@@ -1271,6 +1364,16 @@ export class PixelWorldEngine {
             y: PROP_POS.discoPost.y,
             draw: () => drawDiscoPost(ctx, PROP_POS.discoPost.x, PROP_POS.discoPost.y, this.time, hov?.type === 'discoPost', this.discoSpin, pal),
         });
+        drawables.push({
+            y: PROP_POS.phoneBooth.y,
+            draw: () => drawPhoneBooth(ctx, PROP_POS.phoneBooth.x, PROP_POS.phoneBooth.y, this.time, hov?.type === 'phoneBooth', this.phoneRingPulse, pal),
+        });
+        if (state.objectAManifested) {
+            drawables.push({
+                y: PROP_POS.objectA.y,
+                draw: () => drawObjectAGoddess(ctx, PROP_POS.objectA.x, PROP_POS.objectA.y, this.time, hov?.type === 'objectA', pal),
+            });
+        }
 
         for (const t of this.trees) {
             drawables.push({ y: t.y, draw: () => drawTree(ctx, t.x, t.y, t.variant, t.sway, pal) });
@@ -1293,6 +1396,10 @@ export class PixelWorldEngine {
         drawThoughtOrb(ctx, PROP_POS.coffee.x, PROP_POS.coffee.y - 54, '#cf5c55', this.time + 0.7, hov?.type === 'coffee', pal);
         drawThoughtOrb(ctx, PROP_POS.orrery.x, PROP_POS.orrery.y - 98, '#5fa8d3', this.time + 1.9, hov?.type === 'orrery', pal);
         drawThoughtOrb(ctx, PROP_POS.arch.x, PROP_POS.arch.y - 104, '#5fa8d3', this.time + 2.8, hov?.type === 'portal', pal);
+        drawThoughtOrb(ctx, PROP_POS.phoneBooth.x, PROP_POS.phoneBooth.y - 74, '#e0a446', this.time + 1.5, hov?.type === 'phoneBooth', pal);
+        if (state.objectAManifested) {
+            drawThoughtOrb(ctx, PROP_POS.objectA.x, PROP_POS.objectA.y - 78, '#f6d870', this.time + 0.4, hov?.type === 'objectA', pal);
+        }
 
         // Draw fishing rod, line, bobber & leaping catch cleanly on top
         drawFishingRig(ctx, this.player.x, this.player.y, this.fishing, this.time, pal);

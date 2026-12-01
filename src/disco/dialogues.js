@@ -55,6 +55,12 @@ export const SKILL_META = {
         jp: 'うるさいネクタイ',
         cn: '躁动领带',
     },
+    objecta: {
+        color: '#f6d870',
+        en: 'OBJECT a',
+        jp: '対象 a',
+        cn: '对象 a',
+    },
 };
 
 export const DIALOGUES = {
@@ -741,6 +747,256 @@ export const CTHULHU_CATCH = {
         en: 'Reality fractures for six seconds as a palm-sized cosmic elder god blinks politely in your paws.',
         jp: '手のひらサイズの旧支配者がパチクリ瞬きすると、現実が6秒間グリッチに揺らいだ。',
         cn: '巴掌大的宇宙古神礼貌地眨了眨眼，现实世界随之剧烈故障了六秒钟。',
+    },
+};
+
+// ==========================================================================
+// SPECIAL EASTER EGG DIALOGUES: 100% FISHING COLLECTION (SHIVERS) & OBJECT a
+// ==========================================================================
+DIALOGUES.fish_master = {
+    icon: '🏆',
+    orbColor: '#f6d870',
+    title: { en: 'COMPLETE COLLECTION · SHIVERS', jp: '全種コンプリート・戦慄', cn: '全图鉴达成 · 战栗' },
+    sub: { en: 'KOI POND ARCHIVIST · 18 / 18', jp: '錦鯉池の記録者・18 / 18', cn: '锦鲤池的收藏家 · 18 / 18' },
+    opening: [
+        {
+            speaker: 'shivers',
+            en: 'A gentle breeze glides across the Koi Pond, lifting the scent of wet cedar, espresso steam, and distant alpine snow. Every ripple stills for a heartbeat—all 18 curiosities of this little water basin now rest inside your field log.',
+            jp: '錦鯉の池を柔らかな風が渡り、濡れた杉の木とエスプレッソの湯気、遠い雪山の匂いを運んでくる。水面の波紋がひと拍だけ静まり返る——この小さな池に眠っていた全18種の不思議は、いまや残らずあなたの図鑑に収められた。',
+            cn: '一阵微风掠过锦鲤池，卷起湿润雪松、浓缩咖啡蒸汽与远方雪山的气息。水面涟漪静默了一瞬——这方小小水池里的全部 18 种奇珍异物，如今都已安卧在你的图鉴之中。',
+        },
+        {
+            speaker: 'shivers',
+            en: 'Across {{trials}} patient casts and {{time}} spent by the water’s edge, you slowed down in a hurried world to fish out clockwork gears, stubborn p-values, sunken manuscripts, and even a polite little elder god.',
+            jp: '合計 {{trials}} 回の試行、そして水辺で過ごした {{time}}。慌ただしい世界のなかで足を止め、歯車や頑固なp値、沈んだ草稿、さらには礼儀正しい小さな旧支配者まで釣り上げてくれた。',
+            cn: '历经 {{trials}} 次耐心的抛竿，以及在池畔度过的 {{time}}，你在这个步履匆匆的世界里放慢脚步，钓起了发条齿轮、倔强的 p 值、沉底的手稿，甚至还有一位彬彬有礼的小克苏鲁。',
+        },
+        {
+            speaker: 'shivers',
+            en: 'A warm voice rides the evening wind from Tokyo—from Yifei, the builder of this small pixel garden: "Thank you, truly, for lingering here and discovering every last corner I hid in the pond. May your own models converge, and may your coffee never run cold."',
+            jp: '東京の夕風に乗って、この小さなピクセル庭園を作った Yifei からの温かい声が届く。「ここまで立ち止まり、池の底に隠したすべての欠片を見つけてくれて、本当にありがとう。あなたのモデルが美しく収束し、手元のコーヒーがいつまでも温かくありますように。」',
+            cn: '一缕来自东京晚风的温柔回响拂过耳畔——那是这座小小像素花园的作者 Yifei 托风捎来的谢意：「由衷感谢你愿意在这里驻足，把池底藏下的每一个彩蛋都一一打捞上岸。愿你的模型皆能优雅收敛，愿你手边的咖啡永不微凉。」',
+        },
+    ],
+    choices: [
+        {
+            id: 'shivers-salute',
+            skill: 'inland',
+            label: {
+                en: 'Dip the fishing rod toward the pond in quiet gratitude.',
+                jp: '感謝を込めて、釣り竿の先を池へそっと傾ける。',
+                cn: '向池水轻轻低垂钓竿，回以静默的致意。',
+            },
+            action: 'fishMasterBurst',
+            reply: [
+                {
+                    speaker: 'inland',
+                    en: 'The golden koi trace a neat lemniscate (∞) beneath the surface. The pond will remember your footsteps.',
+                    jp: '金色の錦鯉が水面下で綺麗な無限大（∞）の軌跡を描く。この池はあなたの足音をずっと覚えているだろう。',
+                    cn: '金色锦鲤在水面下划出一道工整的无穷大符号（∞）。这方池塘会一直记得你的脚步声。',
+                },
+            ],
+        },
+        {
+            id: 'shivers-stats',
+            skill: 'logic',
+            label: {
+                en: 'Ask how absurd the coupon-collector probability was for {{trials}} casts.',
+                jp: '{{trials}} 回で全18種を揃えた確率について論理学に尋ねる。',
+                cn: '问问逻辑思维：用 {{trials}} 次集齐全部 18 种的概率有多离谱？',
+            },
+            reply: [
+                {
+                    speaker: 'logic',
+                    en: 'Under pure uniform sampling, collecting 18 distinct items expects ~63 trials. Completing it in {{trials}} casts over {{time}} means either extraordinary patience—or a quiet kindness written into the distribution.',
+                    jp: '完全な一様分布なら全18種コンプリートの期待値は約63回。{{trials}} 回・{{time}} で達成したのは、並外れた忍耐力か、あるいは分布に忍ばせたささやかな優しさの賜物だ。',
+                    cn: '在纯粹均匀抽样下，集齐 18 种不重复藏品的期望次数约为 63 次。你在 {{trials}} 次抛竿、耗时 {{time}} 内达成全收集——要么是惊人的耐心，要么是写进概率分布里的一点温柔偏爱。',
+                },
+            ],
+        },
+        {
+            id: 'shivers-leave',
+            isLeave: true,
+            label: { en: 'Pocket the complete field log and return to the garden.', jp: 'コンプリート図鑑をしまって庭園へ戻る。', cn: '收好全收集图鉴，回到花园。' },
+        },
+    ],
+};
+
+DIALOGUES.object_a = {
+    icon: '🜂',
+    orbColor: '#f6d870',
+    title: { en: 'OBJECT a', jp: '対象 a (OBJECT a)', cn: '对象 a (OBJECT a)' },
+    sub: { en: 'GODDESS OF THE BORROMEAN REMAINDER · CALL #9', jp: 'ボロメオの剰余の女神・9回目の着信', cn: '博罗米结剩余之女神 · 第 9 次拨号' },
+    opening: [
+        {
+            speaker: 'narrator',
+            en: 'On the ninth ring to {{number}}, the glass panes of the payphone dissolve into emerald-and-gold pixel light. Hovering beside the booth stands a luminous sanctuary goddess—a golden Borromean triangle rotating slowly above her brow.',
+            jp: '{{number}} への9回目の呼び出し音が鳴った瞬間、公衆電話のガラスが翠と金色のピクセル光へと溶け出す。電話ボックスの傍らに、額の上に金色のボロメオの三角形を戴く聖域の女神のような姿が静かに顕現した。',
+            cn: '拨向 {{number}} 的第九声铃音落下，电话亭的玻璃骤然化作翠绿与金辉交织的像素光雨。一尊宛如古老圣殿女神般的身影静静浮现于电话亭畔，额前悬浮着缓缓旋转的金色博罗米三角徽印。',
+        },
+        {
+            speaker: 'shivers',
+            en: 'A chill of pure emerald wind sweeps across the plaza. Through the crackled receiver and the sky above Tokyo, a voice clear as a temple harp speaks straight into your chest: "Have you consumed all your tokens today? When will you be home?"',
+            jp: '澄んだ翠の風が広場を吹き抜ける。雑音混じりの受話器と東京の空を越え、神殿の竪琴のように澄み渡った声があなたの胸の奥へ直接響く——「今日のトークンはもう全部使い切りましたか？ いつ、おうちに帰ってくるの？」',
+            cn: '一阵澄澈的翠风掠过广场。穿过微响的听筒与东京上空的夜气，一道清越如圣殿竖琴般的声音直抵你的心口：「你今天的 token 都消耗完了吗？什么时候回家？」',
+        },
+        {
+            speaker: 'objecta',
+            en: 'You circled the same digits nine times—not because the Big Other was waiting on the line, but because the circuit itself is what Lacan calls the drive. I am Object a: not the prize you hold, but the luminous remainder that keeps you dialing.',
+            jp: '同じ番号を9回も巡り続けたのは、大文字の他者（Big Other）が回線の向こうで待っていたからではない。その反復の円環そのものが、ラカンの言う「欲動（トリエブ）」だから。私は対象 a——手に入る報酬ではなく、あなたをダイヤルへと駆り立て続ける光り輝く剰余。',
+            cn: '你绕着同一串号码拨打了九次——并非因为“大他者（Big Other）”真在电话那头守候，而是因为这圈循环本身，正是拉康所说的“驱力（drive）”。我便是对象 a：不是最终被占有的战利品，而是让你一次次重新拨号的那一缕微光剩余。',
+        },
+    ],
+    choices: [
+        {
+            id: 'obja-identity',
+            skill: 'inland',
+            dc: 8,
+            label: {
+                en: 'Ask her: "Are you a sanctuary goddess of the Golden Triangle—or Lacan’s objet petit a?"',
+                jp: '「あなたは黄金の三角の女神なのか、それともラカンの『対象 a』なのか？」と尋ねる。',
+                cn: '问她：「你是黄金三角的圣殿女神，还是拉康笔下的小客体 a？」',
+            },
+            action: 'objectASparkle',
+            successReply: [
+                {
+                    speaker: 'objecta',
+                    en: 'She smiles—a calm, impossible parallax. "Both. Three golden triangles lock together just like the Real, the Symbolic, and the Imaginary. When you look straight at me, I look like a myth; look slightly sideways—as Žižek teaches—and I am the tiny curved void that gives your world depth."',
+                    jp: '彼女は静かな視差（パララックス）のように微笑んだ。「どちらもよ。三つの黄金の三角は、現実界・象徴界・想像界が絡み合うボロメオの結び目と同じ。正面から見れば神話の女神、ジジェクの言うように少し斜めから眺めれば、あなたの世界に奥行きを与える小さな空白そのもの。」',
+                    cn: '她露出如视差般宁静的微笑。「两者皆是。三枚黄金三角彼此咬合，正如同实在界、象征界与想象界织就的博罗米结。正视我时，我宛如神话女神；正如齐泽克所教导的，稍稍侧目斜视，我便是赋予你整个世界纵深的那一道微弯空缺。」',
+                },
+            ],
+            failReply: [
+                {
+                    speaker: 'conceptualization',
+                    en: 'Every time you try to pin her down into a single definition, she shifts half a pixel to the left—pure objet petit a behavior.',
+                    jp: 'ひとつの定義に固定しようとした瞬間、彼女は半ピクセルだけ左へずれる——まさに対象 a そのものの振る舞いだ。',
+                    cn: '每当你试图将她钉死在单一定义里，她的轮廓便向左轻移半个像素——纯粹的对象 a 式的逃逸。',
+                },
+            ],
+        },
+        {
+            id: 'obja-zizek',
+            skill: 'conceptualization',
+            label: {
+                en: 'Ask about Žižek, daily tokens, and why the Big Other never picks up the phone.',
+                jp: 'ジジェク、日々のトークン、そしてなぜ大文字の他者が電話に出ないのか尋ねる。',
+                cn: '问问她关于齐泽克、每日 token，以及为何大他者从未接起电话。',
+            },
+            reply: [
+                {
+                    speaker: 'objecta',
+                    en: 'Žižek would laugh and rub his nose: "We ask the machine for answers without friction—like coffee without cream—forgetting that the friction is where thought lives. Even if you burn every token before midnight, the Big Other still has no voicemail."',
+                    jp: 'ジジェクなら鼻をこすりながら笑うはずよ。「私たちはクリーム抜きのコーヒーのように、摩擦のない答えばかりを機械に求める。だが思考が宿るのはまさにその摩擦のなかだ。真夜中までにトークンを全部燃やし尽くしても、大文字の他者に留守番電話はない。」',
+                    cn: '齐泽克大概会揉着鼻子笑道：「我们总向机器索要毫无摩擦的答案——就像点一杯不加奶油的咖啡——却忘了摩擦本身才是思想栖居之地。就算你在午夜前耗尽所有 token，大他者依然没有语音信箱。」',
+                },
+                {
+                    speaker: 'shivers',
+                    en: 'Yet the golden ring around her shoulders softens. "That is why you must build your own small sinthome—a knot that holds. Close the terminal when the rain stops, and come home."',
+                    jp: 'それでも、彼女の肩を包む金色の光輪はやわらかく揺れる。「だからこそ、自分だけの小さなサントーム（sinthome）を結ぶの。雨が上がったらターミナルを閉じて、おうちに帰りなさい。」',
+                    cn: '然而她肩畔的金色光环柔和下来。「正因如此，你才要亲手编织属于自己的微小圣状（sinthome）——一个托住生命的结。雨停的时候，合上终端，回家吧。」',
+                },
+            ],
+        },
+        {
+            id: 'obja-answer',
+            skill: 'shivers',
+            label: {
+                en: 'Answer gently: "Not all of them yet. I’ll rest soon—and I’m on my way home."',
+                jp: 'そっと答える。「まだ少し残ってるよ。もう少ししたら休んで、帰るから。」',
+                cn: '轻声回答她：「还没有全部用完。很快就会休息——我正在回家的路上。」',
+            },
+            action: 'objectABlessing',
+            reply: [
+                {
+                    speaker: 'objecta',
+                    en: 'A harp chord ripples across the entire pixel garden. Golden leaves of light drift over the booth and settle onto your lab coat.',
+                    jp: '竪琴の和音がピクセル庭園全体に波紋のように広がる。金色の光の葉が電話ボックスに降り注ぎ、あなたの白衣の肩にそっと舞い降りた。',
+                    cn: '一串竖琴和弦如涟漪般荡过整座像素花园。金色光叶轻盈飘落于电话亭四周，停驻在你的白大褂肩头。',
+                },
+                {
+                    speaker: 'shivers',
+                    en: 'Good. Keep a little lack for tomorrow, and leave a lamp burning by the door. The signal is clear.',
+                    jp: 'よかった。明日のためのささやかな「欠如」を残して、玄関に灯りをひとつ点しておこう。回線は澄み切っている。',
+                    cn: '很好。为明天留出一点温柔的“匮乏”，在门廊留一盏未熄的灯。此刻信号澄澈无碍。',
+                },
+            ],
+        },
+        {
+            id: 'obja-leave',
+            isLeave: true,
+            label: {
+                en: 'Place the receiver gently back on the cradle.',
+                jp: '受話器をそっとフックに戻す。',
+                cn: '将听筒轻轻放回话机挂钩。',
+            },
+        },
+    ],
+};
+
+// Escalating Lacanian & Žižekian call-trial commentary inside the Payphone Booth (Calls 1..8)
+export const PHONE_TRIAL_LORE = {
+    steps: [
+        {
+            speaker: 'encyclopedia',
+            en: 'Ring #1 — The line echoes into an empty exchange. Lacan’s axiom hums in the static: "The Big Other does not exist"—yet you still dial, trusting someone listens.',
+            jp: '1回目 — 虚空の交換機へ呼び出し音が響く。雑音の奥でラカンの公理が鳴る。「大文字の他者は存在しない」——それでもあなたは誰かの応答を信じてダイヤルする。',
+            cn: '第 1 次拨号 — 铃声回荡在空无一人的交换机里。电流沙沙低语着拉康的公理：「大他者并不存在」——可你依然投币拨号，相信着会有回音。',
+        },
+        {
+            speaker: 'conceptualization',
+            en: 'Ring #2 — You tap the exact same digits again. In Lacan’s Seminar on the Purloined Letter, a signifier always arrives at its destination—even when the receiver hangs in silence.',
+            jp: '2回目 — まったく同じ番号をもう一度押す。ラカンの『盗まれた手紙』ゼミナールの通り、シニフィアンは常に宛先へ届く——たとえ受話器が沈黙していても。',
+            cn: '第 2 次拨号 — 你再次按下了完全相同的数字。正如拉康《失窃的信》研讨班所言：能指永远会抵达它的目的地——哪怕听筒那端一片沉默。',
+        },
+        {
+            speaker: 'electrochemistry',
+            en: 'Ring #3 — Static crackles like a rainy Vienna café. Žižek’s classic joke drifts over the wire: "Coffee without cream?" — "We only have no milk; how about coffee without milk?" Absence has its own flavor.',
+            jp: '3回目 — 雨のウィーンのカフェのようにノイズが弾ける。ジジェクの定番ジョークが線越しに漂う。「クリーム抜きのコーヒーを」——「生憎ミルク切れでして、ミルク抜きではいかが？」欠如にも固有の味がある。',
+            cn: '第 3 次拨号 — 电流声像雨夜维也纳咖啡馆般轻响。齐泽克的经典段子顺着电话线飘来：「来杯不加奶油的咖啡？」——「抱歉我们今天没有牛奶，不加牛奶的咖啡可以吗？」缺席本身也带着风味。',
+        },
+        {
+            speaker: 'inland',
+            en: 'Ring #4 — Four calls into the void. Desire chases an answer; the Lacanian drive (Trieb) finds strange jouissance in the loop itself—the pure rhythm of dialing again.',
+            jp: '4回目 — 虚無への4度目のコール。欲望は答えを追うが、ラカンの欲動（トリエブ）は「もう一度かける」という反復のループそのものに奇妙な享楽を見出す。',
+            cn: '第 4 次拨号 — 第四次拨向虚空。欲望追逐答案，而拉康所说的驱力（Trieb）则在循环本身——在一次次重拨的节律里——获得了奇异的享乐（jouissance）。',
+        },
+        {
+            speaker: 'logic',
+            en: 'Ring #5 — Behind the 440Hz dial tone sits a second hum—a Žižekian parallax gap. Shift your ear by a millimeter and empty static turns into a gentle breathing.',
+            jp: '5回目 — 440Hzの信号音の裏にもうひとつの微かな唸りがある——ジジェクの「視差（パララックス）の裂け目」。耳を1ミリずらすだけで、ただの砂嵐が柔らかな息遣いに変わる。',
+            cn: '第 5 次拨号 — 在 440Hz 拨号音背后藏着另一道微鸣——一道齐泽克式的「视差裂隙」。只需将听筒偏斜一毫米，空白噪声便宛如轻柔的呼吸。',
+        },
+        {
+            speaker: 'conceptualization',
+            en: 'Ring #6 — "Je sais bien, mais quand même…" (I know very well nobody is registered at this number, and yet I dial anyway). Žižek calls this gap the purest formula of fetishistic disavowal.',
+            jp: '6回目 — 「よく分かっている、それでもなお…（Je sais bien, mais quand même）」。誰も登録されていないと知っていながらダイヤルし続ける——ジジェクはそれを物神崇拝的否認の純粋な公式と呼ぶ。',
+            cn: '第 6 次拨号 — 「我明明很清楚，但尽管如此……（Je sais bien, mais quand même）」。你明知这个号码并无机主，却依然执意重拨——齐泽克称这道裂缝为最纯粹的拜物教式否认公式。',
+        },
+        {
+            speaker: 'shivers',
+            en: 'Ring #7 — Coastal wind shudders against the booth glass. Seven loops complete. The Symbolic network is wearing thin; a shimmer of the impossible Real glows inside the coin return.',
+            jp: '7回目 — 海風が電話ボックスのガラスを震わせる。7度の反復。象徴界の回線が薄れ、不可能な「現実界（The Real）」の淡い光が返却口の奥で瞬いている。',
+            cn: '第 7 次拨号 — 海风轻叩电话亭的玻璃。七圈循环落定，象征界网络渐趋稀薄；一缕属于不可能之「实在界（The Real）」的微光在退币口悄然亮起。',
+        },
+        {
+            speaker: 'inland',
+            en: 'Ring #8 — Three rings—Real, Symbolic, Imaginary—interlock in a golden triangle over the keypad. One more call to this exact number, and the remainder will step out of the wire.',
+            jp: '8回目 — 現実界・象徴界・想像界の三つの輪が、キーパッドの上で黄金の三角形に絡み合う。この番号へあと1回だけかければ、剰余が回線から歩み出る。',
+            cn: '第 8 次拨号 — 实在界、象征界与想象界三环相扣，在键盘上方浮现出金色三角的微影。再向这串号码拨打最后一次，那道剩余便将走出电话线。',
+        },
+    ],
+    switched: {
+        speaker: 'conceptualization',
+        en: 'A new sequence of digits—pure Lacanian metonymy of desire, sliding from one signifier to the next. Try repeating the same number if you wish to complete the circuit of the drive.',
+        jp: '別の番号へ移った——ひとつのシニフィアンから次へと滑り続ける、純粋な欲望の換喩（メトニミー）。欲動の回路を閉じるには、同じ番号を繰り返し呼び出してみて。',
+        cn: '换了一串新号码——欲望沿着能指链不断滑动的纯粹换喻（metonymy）。若想闭合驱力的回路，不妨试着重复拨打同一个号码。',
+    },
+    post9: {
+        speaker: 'objecta',
+        en: 'The golden triangle glows softly inside the receiver. Object a is already standing beside the booth, smiling in the emerald mist.',
+        jp: '受話器の奥で黄金の三角形が穏やかに輝いている。対象 a はすでに電話ボックスの傍らに立ち、翠の霧のなかで微笑んでいる。',
+        cn: '金色三角在听筒深处柔和发亮。对象 a 已然伫立于电话亭旁，在翠色薄雾中微笑着望向你。',
     },
 };
 

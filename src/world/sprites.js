@@ -1494,3 +1494,168 @@ export function drawDiscoPost(ctx, x, y, time, hovered, spinTimer, pal) {
     px(ctx, cx - 2 + flutter, cy - 21, 5, 2, '#e0a446');
     outlineRect(ctx, cx - 2 + flutter, cy - 18, 5, 4, '#a63a35', out);
 }
+
+// --- VINTAGE COASTAL TELEPHONE BOOTH (Dial 9× to summon Object a!) ---
+export function drawPhoneBooth(ctx, x, y, time, hovered, ringPulse, pal) {
+    const cx = Math.round(x);
+    const cy = Math.round(y);
+    const out = pal.outline;
+    const vib = ringPulse > 0 ? Math.round(Math.sin(time * 52) * 1.5) : 0;
+
+    // Ground shadow
+    ctx.fillStyle = pal.shadow;
+    ctx.fillRect(cx - 19, cy - 4, 38, 10);
+
+    // Warm golden glow spill onto pavement
+    ctx.fillStyle = ringPulse > 0 ? 'rgba(246, 216, 112, 0.28)' : 'rgba(232, 168, 86, 0.14)';
+    ctx.fillRect(cx - 22, cy - 8, 44, 14);
+
+    if (hovered) {
+        px(ctx, cx - 18, cy - 62, 36, 63, '#f6d870');
+    }
+
+    const bx = cx + vib;
+    // Stepped stone plinth
+    outlineRect(ctx, bx - 17, cy - 5, 34, 6, '#3c4847', out);
+    // Main crimson-ochre / Revachol iron cabinet frame
+    outlineRect(ctx, bx - 15, cy - 55, 30, 51, '#9e3b33', out);
+    px(ctx, bx - 14, cy - 54, 4, 49, '#c95349'); // sunlit left pillar
+    px(ctx, bx + 10, cy - 54, 4, 49, '#69221d'); // shaded right pillar
+
+    // Domed roof & illuminated "TEL" transom box
+    outlineRect(ctx, bx - 16, cy - 61, 32, 7, '#7d2c26', out);
+    px(ctx, bx - 14, cy - 60, 28, 2, '#d96b59');
+    outlineRect(ctx, bx - 11, cy - 58, 22, 5, '#182022', out);
+    // Tiny glowing TEL pixel letters
+    px(ctx, bx - 8, cy - 57, 4, 1, '#f6d870');
+    px(ctx, bx - 7, cy - 56, 2, 2, '#f6d870');
+    px(ctx, bx - 2, cy - 57, 4, 3, '#f6d870');
+    px(ctx, bx - 1, cy - 56, 3, 1, '#182022');
+    px(ctx, bx + 4, cy - 57, 2, 3, '#f6d870');
+    px(ctx, bx + 6, cy - 55, 2, 1, '#f6d870');
+
+    // Warm illuminated glass interior
+    outlineRect(ctx, bx - 10, cy - 49, 20, 35, '#2b4042', out);
+    // Interior warm tungsten gradient
+    px(ctx, bx - 9, cy - 48, 18, 14, '#e8c47a');
+    px(ctx, bx - 9, cy - 34, 18, 12, '#997c52');
+    px(ctx, bx - 9, cy - 22, 18, 7, '#4d443a');
+    // Ceiling filament lamp
+    px(ctx, bx - 2, cy - 48, 4, 3, '#fff6d6');
+
+    // Hanging payphone box + rotary handset silhouette inside booth
+    outlineRect(ctx, bx - 5, cy - 38, 10, 13, '#1a2224', out);
+    px(ctx, bx - 3, cy - 36, 6, 4, '#5fa8d3'); // tiny glowing dialer pad
+    px(ctx, bx - 3, cy - 30, 3, 2, '#f6d870'); // coin slot
+    // Coiled cord & handset
+    px(ctx, bx - 7, cy - 37, 2, 8, '#0c0f10');
+    px(ctx, bx - 8, cy - 38, 3, 2, '#0c0f10');
+    px(ctx, bx - 8, cy - 30, 3, 2, '#0c0f10');
+
+    // Multi-pane glass mullions (classic crossbars)
+    px(ctx, bx - 10, cy - 37, 20, 1, '#7d2c26');
+    px(ctx, bx - 10, cy - 25, 20, 1, '#7d2c26');
+    px(ctx, bx, cy - 49, 1, 35, '#7d2c26');
+    // Diagonal glass reflection glint
+    px(ctx, bx - 8, cy - 46, 2, 5, 'rgba(255,255,255,0.45)');
+    px(ctx, bx + 5, cy - 34, 2, 5, 'rgba(255,255,255,0.3)');
+
+    // Lower solid door kick-panel
+    outlineRect(ctx, bx - 10, cy - 13, 20, 8, '#7d2c26', out);
+    px(ctx, bx - 8, cy - 11, 16, 4, '#9e3b33');
+
+    // Animated ring waves when dialing!
+    if (ringPulse > 0) {
+        const waveR = 14 + Math.round(((time * 28) % 18));
+        ctx.fillStyle = '#f6d870';
+        for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            px(ctx, bx + Math.cos(a) * waveR, cy - 58 + Math.sin(a) * (waveR * 0.45), 2, 2, '#f6d870');
+        }
+    }
+}
+
+// --- OBJECT a: ZELDA-GODDESS-INSPIRED LUMINOUS MANIFESTATION (Summoned on Call #9!) ---
+export function drawObjectAGoddess(ctx, x, y, time, hovered, pal) {
+    const cx = Math.round(x);
+    const cy = Math.round(y);
+    const out = pal.outline;
+    const floatY = Math.round(Math.sin(time * 2.4) * 3.5);
+    const gy = cy + floatY;
+
+    // Radiant sanctuary ground halo
+    ctx.fillStyle = 'rgba(246, 216, 112, 0.24)';
+    ctx.fillRect(cx - 20, cy - 5, 40, 10);
+    ctx.fillStyle = 'rgba(140, 230, 115, 0.28)';
+    ctx.fillRect(cx - 13, cy - 3, 26, 6);
+
+    // Rising golden light motes around the goddess
+    for (let i = 0; i < 7; i++) {
+        const phase = (time * 0.75 + i * 0.37) % 1;
+        const mx = cx + Math.round(Math.sin(time * 2.1 + i * 1.4) * 16);
+        const my = cy - 4 - Math.round(phase * 56);
+        px(ctx, mx, my, 2, 2, i % 2 === 0 ? '#f6d870' : '#8ce673');
+    }
+
+    // Ethereal golden luminous wings / ribbons behind shoulders
+    const wingSpan = 1 + Math.round(Math.sin(time * 3.2));
+    ctx.fillStyle = 'rgba(246, 216, 112, 0.45)';
+    ctx.fillRect(cx - 17 - wingSpan, gy - 36, 9, 14);
+    ctx.fillRect(cx + 8 + wingSpan, gy - 36, 9, 14);
+    px(ctx, cx - 15 - wingSpan, gy - 34, 6, 9, '#fff6cc');
+    px(ctx, cx + 9 + wingSpan, gy - 34, 6, 9, '#fff6cc');
+
+    if (hovered) {
+        ctx.fillStyle = 'rgba(246, 216, 112, 0.32)';
+        ctx.fillRect(cx - 16, gy - 54, 32, 52);
+    }
+
+    // Flowing Ivory & Emerald Sanctuary Gown
+    outlineRect(ctx, cx - 10, gy - 20, 20, 15, '#f5f0dc', out); // lower skirt
+    px(ctx, cx - 8, gy - 19, 16, 13, '#fff9e8');
+    px(ctx, cx - 3, gy - 19, 6, 13, '#4f9e73'); // central emerald sash
+    px(ctx, cx - 1, gy - 19, 2, 13, '#f6d870'); // golden trim stripe
+    px(ctx, cx - 9, gy - 7, 18, 2, '#f6d870'); // hem trim
+
+    // Upper bodice & golden shoulder mantle
+    outlineRect(ctx, cx - 8, gy - 33, 16, 14, '#f5f0dc', out);
+    px(ctx, cx - 7, gy - 32, 14, 4, '#3c8562'); // emerald shawl
+    px(ctx, cx - 5, gy - 31, 10, 2, '#f6d870'); // golden collar clasp
+    px(ctx, cx - 2, gy - 28, 4, 4, '#5ce1e6');  // luminous jewel
+
+    // Prayer-clasped sleeves & glowing hands
+    outlineRect(ctx, cx - 12, gy - 29, 5, 9, '#f5f0dc', out);
+    outlineRect(ctx, cx + 7, gy - 29, 5, 9, '#f5f0dc', out);
+    px(ctx, cx - 3, gy - 24, 6, 3, '#ffe2c2');
+
+    // Long flowing golden hair (behind & framing face)
+    outlineRect(ctx, cx - 10, gy - 47, 20, 17, '#e6b84c', out);
+    px(ctx, cx - 9, gy - 46, 18, 4, '#fff099');
+    px(ctx, cx - 11, gy - 40, 4, 15, '#d4a038');
+    px(ctx, cx + 7, gy - 40, 4, 15, '#d4a038');
+
+    // Serene luminous face + pointed Hylian-style silhouette hints
+    outlineRect(ctx, cx - 6, gy - 44, 12, 11, '#ffe6cc', out);
+    px(ctx, cx - 8, gy - 40, 2, 2, '#ffe6cc');
+    px(ctx, cx + 6, gy - 40, 2, 2, '#ffe6cc');
+    // Gentle emerald eyes + soft glow
+    px(ctx, cx - 4, gy - 39, 2, 3, '#1f6e50');
+    px(ctx, cx - 4, gy - 39, 1, 1, '#ffffff');
+    px(ctx, cx + 2, gy - 39, 2, 3, '#1f6e50');
+    px(ctx, cx + 2, gy - 39, 1, 1, '#ffffff');
+    // Golden royal diadem crown
+    px(ctx, cx - 6, gy - 46, 12, 2, '#f6d870');
+    px(ctx, cx - 1, gy - 48, 2, 3, '#5ce1e6');
+
+    // Floating Golden Borromean / Triforce-like Tri-Triangle Crest hovering above her brow!
+    const ty = gy - 61 + Math.round(Math.sin(time * 3.8) * 1.5);
+    // Top triangle
+    px(ctx, cx - 1, ty - 5, 2, 2, '#fff6b0');
+    px(ctx, cx - 3, ty - 3, 6, 2, '#f6d870');
+    // Bottom-left triangle
+    px(ctx, cx - 4, ty, 2, 2, '#fff6b0');
+    px(ctx, cx - 6, ty + 2, 5, 2, '#f6d870');
+    // Bottom-right triangle
+    px(ctx, cx + 2, ty, 2, 2, '#fff6b0');
+    px(ctx, cx + 1, ty + 2, 5, 2, '#f6d870');
+}
