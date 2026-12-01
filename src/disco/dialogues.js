@@ -842,9 +842,9 @@ DIALOGUES.object_a = {
         },
         {
             speaker: 'objecta',
-            en: 'You circled the same digits nine times—not because the Big Other was waiting on the line, but because the circuit itself is what Lacan calls the drive. I am Object a: not the prize you hold, but the luminous remainder that keeps you dialing.',
-            jp: '同じ番号を9回も巡り続けたのは、大文字の他者（Big Other）が回線の向こうで待っていたからではない。その反復の円環そのものが、ラカンの言う「欲動（トリエブ）」だから。私は対象 a——手に入る報酬ではなく、あなたをダイヤルへと駆り立て続ける光り輝く剰余。',
-            cn: '你绕着同一串号码拨打了九次——并非因为“大他者（Big Other）”真在电话那头守候，而是因为这圈循环本身，正是拉康所说的“驱力（drive）”。我便是对象 a：不是最终被占有的战利品，而是让你一次次重新拨号的那一缕微光剩余。',
+            en: 'You circled the same digits nine times—not because the Big Other was waiting on the line, but because the circuit itself is the drive. I am Object a: not the prize you hold, but the luminous remainder that keeps you dialing.',
+            jp: '同じ番号を9回も巡り続けたのは、大文字の他者が回線の向こうで待っていたからではない。その反復の円環そのものが「欲動」だから。私は対象 a——手に入る報酬ではなく、あなたをダイヤルへと駆り立て続ける光り輝く剰余。',
+            cn: '你绕着同一串号码拨打了九次——并非因为“大他者”真在电话那头守候，而是因为这圈循环本身就是驱力。我便是对象 a：不是最终被占有的战利品，而是让你一次次重新拨号的那一缕微光剩余。',
         },
     ],
     choices: [
@@ -853,17 +853,17 @@ DIALOGUES.object_a = {
             skill: 'inland',
             dc: 8,
             label: {
-                en: 'Ask her: "Are you a sanctuary goddess of the Golden Triangle—or Lacan’s objet petit a?"',
-                jp: '「あなたは黄金の三角の女神なのか、それともラカンの『対象 a』なのか？」と尋ねる。',
-                cn: '问她：「你是黄金三角的圣殿女神，还是拉康笔下的小客体 a？」',
+                en: 'Ask her: "Are you a sanctuary goddess of the Golden Triangle—or the objet petit a?"',
+                jp: '「あなたは黄金の三角の女神なのか、それとも『対象 a』そのものなのか？」と尋ねる。',
+                cn: '问她：「你是黄金三角的圣殿女神，还是那道不可触及的小客体 a？」',
             },
             action: 'objectASparkle',
             successReply: [
                 {
                     speaker: 'objecta',
-                    en: 'She smiles—a calm, impossible parallax. "Both. Three golden triangles lock together just like the Real, the Symbolic, and the Imaginary. When you look straight at me, I look like a myth; look slightly sideways—as Žižek teaches—and I am the tiny curved void that gives your world depth."',
-                    jp: '彼女は静かな視差（パララックス）のように微笑んだ。「どちらもよ。三つの黄金の三角は、現実界・象徴界・想像界が絡み合うボロメオの結び目と同じ。正面から見れば神話の女神、ジジェクの言うように少し斜めから眺めれば、あなたの世界に奥行きを与える小さな空白そのもの。」',
-                    cn: '她露出如视差般宁静的微笑。「两者皆是。三枚黄金三角彼此咬合，正如同实在界、象征界与想象界织就的博罗米结。正视我时，我宛如神话女神；正如齐泽克所教导的，稍稍侧目斜视，我便是赋予你整个世界纵深的那一道微弯空缺。」',
+                    en: 'She smiles—a calm, impossible parallax. "Both. Three golden triangles lock together just like the Real, the Symbolic, and the Imaginary. When you look straight at me, I look like a myth; look slightly awry, and I am the tiny curved void that gives your world depth."',
+                    jp: '彼女は静かな視差（パララックス）のように微笑んだ。「どちらもよ。三つの黄金の三角は、現実界・象徴界・想像界が絡み合う結び目と同じ。正面から見れば神話の女神、少し斜めから眺めれば、あなたの世界に奥行きを与える小さな空白そのもの。」',
+                    cn: '她露出如视差般宁静的微笑。「两者皆是。三枚黄金三角彼此咬合，正如同实在界、象征界与想象界织就的三环之结。正视我时，我宛如神话女神；稍稍斜目而视，我便是赋予你整个世界纵深的那一道微弯空缺。」',
                 },
             ],
             failReply: [
@@ -876,23 +876,23 @@ DIALOGUES.object_a = {
             ],
         },
         {
-            id: 'obja-zizek',
+            id: 'obja-other',
             skill: 'conceptualization',
             label: {
-                en: 'Ask about Žižek, daily tokens, and why the Big Other never picks up the phone.',
-                jp: 'ジジェク、日々のトークン、そしてなぜ大文字の他者が電話に出ないのか尋ねる。',
-                cn: '问问她关于齐泽克、每日 token，以及为何大他者从未接起电话。',
+                en: 'Ask about daily tokens, coffee without cream, and why the Big Other never picks up.',
+                jp: '日々のトークン、クリーム抜きのコーヒー、そしてなぜ大文字の他者が電話に出ないのか尋ねる。',
+                cn: '问问她关于每日 token、不加奶油的咖啡，以及为何大他者从未接起电话。',
             },
             reply: [
                 {
                     speaker: 'objecta',
-                    en: 'Žižek would laugh and rub his nose: "We ask the machine for answers without friction—like coffee without cream—forgetting that the friction is where thought lives. Even if you burn every token before midnight, the Big Other still has no voicemail."',
-                    jp: 'ジジェクなら鼻をこすりながら笑うはずよ。「私たちはクリーム抜きのコーヒーのように、摩擦のない答えばかりを機械に求める。だが思考が宿るのはまさにその摩擦のなかだ。真夜中までにトークンを全部燃やし尽くしても、大文字の他者に留守番電話はない。」',
-                    cn: '齐泽克大概会揉着鼻子笑道：「我们总向机器索要毫无摩擦的答案——就像点一杯不加奶油的咖啡——却忘了摩擦本身才是思想栖居之地。就算你在午夜前耗尽所有 token，大他者依然没有语音信箱。」',
+                    en: 'She tilts her head with a quiet, knowing laugh. "We ask the machine for answers without friction—like coffee without cream—forgetting that the friction is where thought lives. Even if you burn every token before midnight, the Big Other still has no voicemail."',
+                    jp: '彼女はすべてを見透かしたように静かに微笑んだ。「人はクリーム抜きのコーヒーのように、摩擦のない答えばかりを機械に求める。けれど思考が宿るのはまさにその摩擦のなか。真夜中までにトークンを全部燃やし尽くしても、大文字の他者に留守番電話はない。」',
+                    cn: '她微微偏头，露出一抹了然的淡笑。「人们总向机器索要毫无摩擦的答案——就像点一杯不加奶油的咖啡——却忘了摩擦本身才是思想栖居之地。就算你在午夜前耗尽所有 token，大他者依然没有语音信箱。」',
                 },
                 {
                     speaker: 'shivers',
-                    en: 'Yet the golden ring around her shoulders softens. "That is why you must build your own small sinthome—a knot that holds. Close the terminal when the rain stops, and come home."',
+                    en: 'Yet the golden ring around her shoulders softens. "That is why you must tie your own small sinthome—a knot that holds. Close the terminal when the rain stops, and come home."',
                     jp: 'それでも、彼女の肩を包む金色の光輪はやわらかく揺れる。「だからこそ、自分だけの小さなサントーム（sinthome）を結ぶの。雨が上がったらターミナルを閉じて、おうちに帰りなさい。」',
                     cn: '然而她肩畔的金色光环柔和下来。「正因如此，你才要亲手编织属于自己的微小圣状（sinthome）——一个托住生命的结。雨停的时候，合上终端，回家吧。」',
                 },
@@ -934,44 +934,44 @@ DIALOGUES.object_a = {
     ],
 };
 
-// Escalating Lacanian & Žižekian call-trial commentary inside the Payphone Booth (Calls 1..8)
+// Escalating psychoanalytic & philosophical call-trial commentary inside the Payphone Booth (Calls 1..8)
 export const PHONE_TRIAL_LORE = {
     steps: [
         {
             speaker: 'encyclopedia',
-            en: 'Ring #1 — The line echoes into an empty exchange. Lacan’s axiom hums in the static: "The Big Other does not exist"—yet you still dial, trusting someone listens.',
-            jp: '1回目 — 虚空の交換機へ呼び出し音が響く。雑音の奥でラカンの公理が鳴る。「大文字の他者は存在しない」——それでもあなたは誰かの応答を信じてダイヤルする。',
-            cn: '第 1 次拨号 — 铃声回荡在空无一人的交换机里。电流沙沙低语着拉康的公理：「大他者并不存在」——可你依然投币拨号，相信着会有回音。',
+            en: 'Ring #1 — The line echoes into an empty exchange. An old axiom hums inside the static: "The Big Other does not exist"—yet you still drop a coin, trusting someone listens.',
+            jp: '1回目 — 虚空の交換機へ呼び出し音が響く。雑音の奥で古い公理が鳴る。「大文字の他者は存在しない」——それでもあなたは誰かの応答を信じてコインを落とす。',
+            cn: '第 1 次拨号 — 铃声回荡在空无一人的交换机里。电流沙沙低语着一句古老的公理：「大他者并不存在」——可你依然投币拨号，相信着会有回音。',
         },
         {
             speaker: 'conceptualization',
-            en: 'Ring #2 — You tap the exact same digits again. In Lacan’s Seminar on the Purloined Letter, a signifier always arrives at its destination—even when the receiver hangs in silence.',
-            jp: '2回目 — まったく同じ番号をもう一度押す。ラカンの『盗まれた手紙』ゼミナールの通り、シニフィアンは常に宛先へ届く——たとえ受話器が沈黙していても。',
-            cn: '第 2 次拨号 — 你再次按下了完全相同的数字。正如拉康《失窃的信》研讨班所言：能指永远会抵达它的目的地——哪怕听筒那端一片沉默。',
+            en: 'Ring #2 — You tap the exact same digits again. Like a purloined letter circulating in plain sight, a signifier always arrives at its destination—even when the receiver hangs in silence.',
+            jp: '2回目 — まったく同じ番号をもう一度押す。目の前を巡る「盗まれた手紙」のように、シニフィアンは常に宛先へ届く——たとえ受話器が沈黙していても。',
+            cn: '第 2 次拨号 — 你再次按下了完全相同的数字。如同众目睽睽下流转的失窃之信，能指永远会抵达它的目的地——哪怕听筒那端一片沉默。',
         },
         {
             speaker: 'electrochemistry',
-            en: 'Ring #3 — Static crackles like a rainy Vienna café. Žižek’s classic joke drifts over the wire: "Coffee without cream?" — "We only have no milk; how about coffee without milk?" Absence has its own flavor.',
-            jp: '3回目 — 雨のウィーンのカフェのようにノイズが弾ける。ジジェクの定番ジョークが線越しに漂う。「クリーム抜きのコーヒーを」——「生憎ミルク切れでして、ミルク抜きではいかが？」欠如にも固有の味がある。',
-            cn: '第 3 次拨号 — 电流声像雨夜维也纳咖啡馆般轻响。齐泽克的经典段子顺着电话线飘来：「来杯不加奶油的咖啡？」——「抱歉我们今天没有牛奶，不加牛奶的咖啡可以吗？」缺席本身也带着风味。',
+            en: 'Ring #3 — Static crackles like a rainy European café. An old joke drifts over the wire: "Coffee without cream?" — "Sorry, we are out of milk; how about coffee without milk?" What is missing changes the taste.',
+            jp: '3回目 — 雨の古いカフェのようにノイズが弾ける。線越しに昔の小話が漂う。「クリーム抜きのコーヒーを」——「生憎ミルク切れでして、ミルク抜きではいかが？」欠けているものが味を変える。',
+            cn: '第 3 次拨号 — 电流声像雨夜老咖啡馆般轻响。一则旧笑话顺着电话线飘来：「来杯不加奶油的咖啡？」——「抱歉今天没有牛奶，不加牛奶的咖啡可以吗？」缺席之物，改变了余味。',
         },
         {
             speaker: 'inland',
-            en: 'Ring #4 — Four calls into the void. Desire chases an answer; the Lacanian drive (Trieb) finds strange jouissance in the loop itself—the pure rhythm of dialing again.',
-            jp: '4回目 — 虚無への4度目のコール。欲望は答えを追うが、ラカンの欲動（トリエブ）は「もう一度かける」という反復のループそのものに奇妙な享楽を見出す。',
-            cn: '第 4 次拨号 — 第四次拨向虚空。欲望追逐答案，而拉康所说的驱力（Trieb）则在循环本身——在一次次重拨的节律里——获得了奇异的享乐（jouissance）。',
+            en: 'Ring #4 — Four calls into the void. Desire chases an answer; the drive finds its strange jouissance in the loop itself—the pure rhythm of dialing again.',
+            jp: '4回目 — 虚無への4度目のコール。欲望は答えを追うが、欲動（トリエブ）は「もう一度かける」という反復の円環そのものに奇妙な享楽を見出す。',
+            cn: '第 4 次拨号 — 第四次拨向虚空。欲望追逐答案，而驱力（Trieb）则在循环本身——在一次次重拨的节律里——获得了奇异的享乐（jouissance）。',
         },
         {
             speaker: 'logic',
-            en: 'Ring #5 — Behind the 440Hz dial tone sits a second hum—a Žižekian parallax gap. Shift your ear by a millimeter and empty static turns into a gentle breathing.',
-            jp: '5回目 — 440Hzの信号音の裏にもうひとつの微かな唸りがある——ジジェクの「視差（パララックス）の裂け目」。耳を1ミリずらすだけで、ただの砂嵐が柔らかな息遣いに変わる。',
-            cn: '第 5 次拨号 — 在 440Hz 拨号音背后藏着另一道微鸣——一道齐泽克式的「视差裂隙」。只需将听筒偏斜一毫米，空白噪声便宛如轻柔的呼吸。',
+            en: 'Ring #5 — Behind the 440Hz dial tone sits a second hum—a quiet parallax gap. Shift your ear by a millimeter and empty static turns into a gentle breathing.',
+            jp: '5回目 — 440Hzの信号音の裏にもうひとつの微かな唸りがある——静かな視差（パララックス）の裂け目。耳を1ミリずらすだけで、ただの砂嵐が柔らかな息遣いに変わる。',
+            cn: '第 5 次拨号 — 在 440Hz 拨号音背后藏着另一道微鸣——一道静默的「视差裂隙」。只需将听筒偏斜一毫米，空白噪声便宛如轻柔的呼吸。',
         },
         {
             speaker: 'conceptualization',
-            en: 'Ring #6 — "Je sais bien, mais quand même…" (I know very well nobody is registered at this number, and yet I dial anyway). Žižek calls this gap the purest formula of fetishistic disavowal.',
-            jp: '6回目 — 「よく分かっている、それでもなお…（Je sais bien, mais quand même）」。誰も登録されていないと知っていながらダイヤルし続ける——ジジェクはそれを物神崇拝的否認の純粋な公式と呼ぶ。',
-            cn: '第 6 次拨号 — 「我明明很清楚，但尽管如此……（Je sais bien, mais quand même）」。你明知这个号码并无机主，却依然执意重拨——齐泽克称这道裂缝为最纯粹的拜物教式否认公式。',
+            en: 'Ring #6 — "Je sais bien, mais quand même…" (I know very well nobody is registered at this number, and yet I dial anyway). That narrow cleft between knowing and acting is where belief quietly hides.',
+            jp: '6回目 — 「よく分かっている、それでもなお…（Je sais bien, mais quand même）」。誰も登録されていないと知っていながらダイヤルし続ける——知ることと行うことの細い裂け目に、信念はひそかに棲みつく。',
+            cn: '第 6 次拨号 — 「我明明很清楚，但尽管如此……（Je sais bien, mais quand même）」。你明知这个号码并无机主，却依然执意重拨——在“知晓”与“行动”的那道窄缝里，隐秘的信念悄然栖身。',
         },
         {
             speaker: 'shivers',
@@ -988,7 +988,7 @@ export const PHONE_TRIAL_LORE = {
     ],
     switched: {
         speaker: 'conceptualization',
-        en: 'A new sequence of digits—pure Lacanian metonymy of desire, sliding from one signifier to the next. Try repeating the same number if you wish to complete the circuit of the drive.',
+        en: 'A new sequence of digits—pure metonymy of desire, sliding endlessly from one signifier to the next. Repeat the same number if you wish to close the circuit of the drive.',
         jp: '別の番号へ移った——ひとつのシニフィアンから次へと滑り続ける、純粋な欲望の換喩（メトニミー）。欲動の回路を閉じるには、同じ番号を繰り返し呼び出してみて。',
         cn: '换了一串新号码——欲望沿着能指链不断滑动的纯粹换喻（metonymy）。若想闭合驱力的回路，不妨试着重复拨打同一个号码。',
     },
