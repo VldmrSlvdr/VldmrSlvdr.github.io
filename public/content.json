@@ -1,0 +1,1820 @@
+{
+    "en": {
+        "title": "歡　迎　光　臨",
+        "subtitle": "Everything is a machine. Celestial machines, the stars or rainbows in the sky, alpine machine—all of them connected to those of his body. The continual whirr of machines…",
+        "menu": [
+            {
+                "id": "profile",
+                "label": "PROFILE",
+                "visible": true
+            },
+            {
+                "id": "projects",
+                "label": "PROJECTS",
+                "visible": true
+            },
+            {
+                "id": "publications",
+                "label": "PUBLICATIONS",
+                "visible": true
+            },
+            {
+                "id": "blog",
+                "label": "BLOG",
+                "visible": true
+            },
+            {
+                "id": "contact",
+                "label": "CONTACT",
+                "visible": true
+            }
+        ],
+        "sections": {
+            "profile": {
+                "title": "PROFILE",
+                "heroStats": {
+                    "name": "YIFEI LI",
+                    "class": "Lvl.{rand(1, 100)} RESEARCHER",
+                    "hp": "100/100",
+                    "mp": "COFFEE",
+                    "sanity": "FLUCTUATING",
+                    "attributes": {
+                        "STR": 12,
+                        "INT": 18,
+                        "DEX": 6,
+                        "LUCK": 1
+                    }
+                },
+                "affiliation": "Department of Human Science, Graduate School of Humanities, Tokyo Metropolitan University",
+                "experience": [
+                    {
+                        "id": "exp-1",
+                        "period": "2024 – Present",
+                        "org": "Katsushikaku Ishikaifuzoku School of Nursing",
+                        "role": "Part-time Lecturer (Psychology)",
+                        "desc": "Teaching undergraduate psychology courses.",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-2",
+                        "period": "2023 – Present",
+                        "org": "Teikyo University, Medical Physics Group & MEXT Transformative Area (A)",
+                        "role": "Research Assistant",
+                        "desc": "Deep learning and data analysis for 3D point clouds; high-dimensional data visualization tools; topological data analysis on medical data (Data Descriptive Science, Application & Exploration Group).",
+                        "url": "https://teikyomedicalphysics.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-3",
+                        "period": "2020 – Present",
+                        "org": "Tokyo Metropolitan University",
+                        "role": "Research Assistant",
+                        "desc": "Psychonomic experiment programming (Python / JS), online survey engineering, data collection, conference presentations, and co-authored papers.",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-4",
+                        "period": "2024 – 2025",
+                        "org": "Showa Women's University",
+                        "role": "Teaching Assistant",
+                        "desc": "Taught R-based data analysis software and supervised student teams in social research.",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-5",
+                        "period": "2023 – Present",
+                        "org": "Senshu University (Remote)",
+                        "role": "Teaching Assistant",
+                        "desc": "Supported data processing practices.",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-6",
+                        "period": "2020 – Present",
+                        "org": "Tokyo Metropolitan University",
+                        "role": "Teaching Assistant",
+                        "desc": "Web scraping with Python & R, data reshaping & statistical analysis guidance, supervised text-analysis studies with KH Coder.",
+                        "visible": true
+                    }
+                ],
+                "education": [
+                    {
+                        "id": "edu-1",
+                        "period": "2019 – Present",
+                        "org": "Tokyo Metropolitan University",
+                        "role": "Ph.D. Student · Department of Human Science, Graduate School of Humanities",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-2",
+                        "period": "2017 – 2019",
+                        "org": "Tokyo Metropolitan University",
+                        "role": "M.A. · Department of Human Science, Graduate School of Humanities",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-3",
+                        "period": "2011 – 2015",
+                        "org": "Chongqing University",
+                        "role": "B.E. · Faculty of Materials Science and Engineering",
+                        "desc": "",
+                        "visible": true
+                    }
+                ],
+                "interests": [
+                    {
+                        "id": "int-1",
+                        "text": "Aggressive behavior, embodiment, and behavioral priming",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-2",
+                        "text": "Ideology, intergroup conflict, and interpersonal cognition",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-3",
+                        "text": "Statistical learning, useful field of view (UFOV), and sense of agency",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-4",
+                        "text": "Topological data analysis (TDA) and high-dimensional data visualization",
+                        "visible": true
+                    }
+                ],
+                "skills": [
+                    {
+                        "id": "sk-1",
+                        "category": "Data & Statistics",
+                        "items": "R, Python",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-2",
+                        "category": "Machine Learning",
+                        "items": "Computer Vision, NLP, AI for Science",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-3",
+                        "category": "Exp Design",
+                        "items": "Inquisit, PsychoPy, Lab.js",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-5",
+                        "category": "Languages",
+                        "items": "Mandarin (Native), Japanese (Fluent), English (Proficient), German & Russian (Beginner)",
+                        "visible": true
+                    }
+                ]
+            },
+            "projects": {
+                "title": "PROJECTS",
+                "items": [
+                    {
+                        "id": "proj-1",
+                        "title": "HDD Visualizer",
+                        "desc": "An integrated toolbox for visualizing high-dimensional medical and behavioral data using manifold & topological methods.",
+                        "tag": "3D / HIGH-DIM VIZ",
+                        "preview": "hdd",
+                        "url": "https://github.com/VldmrSlvdr/hdd_visualizer",
+                        "linkLabel": "View on GitHub →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-2",
+                        "title": "EtRecord",
+                        "desc": "Processor and interactive visualizer for eye-tracking data collected with Pupil devices.",
+                        "tag": "EYE-TRACKING",
+                        "preview": "etrecord",
+                        "url": "https://github.com/VldmrSlvdr/etrecord",
+                        "linkLabel": "View on GitHub →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-3",
+                        "title": "Online Psy Exp Template",
+                        "desc": "Reusable template .json files for online psychological experiments built with lab.js.",
+                        "tag": "LAB.JS TEMPLATE",
+                        "preview": "psy",
+                        "url": "https://github.com/VldmrSlvdr/online-psy-experiment-template",
+                        "linkLabel": "View on GitHub →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-4",
+                        "title": "Digital Garden",
+                        "desc": "Personal knowledge base, research notes, reading reflections, and technical explorations.",
+                        "tag": "KNOWLEDGE BASE",
+                        "preview": "hdd",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "linkLabel": "Visit Digital Garden →",
+                        "visible": true
+                    }
+                ]
+            },
+            "publications": {
+                "title": "PUBLICATIONS",
+                "items": [
+                    {
+                        "id": "pub-gt-2025",
+                        "category": "guest_talk",
+                        "year": "2025",
+                        "text": "李 禕飛 (2025, Dec). センサーと画像で拓く次世代医療AI. 徳島大学医歯学研究部公開シンポジウム, 日本 (徳島).",
+                        "url": "https://www.tokushima-u.ac.jp/med/docs/65562.html",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-art-2022",
+                        "category": "article",
+                        "year": "2022",
+                        "text": "Park, K., Li, Y., & Inoue, K. (2022). Seriously Participated? Including Catch Trials Does Not in Itself Improve the Assessment of Explicit Sense of Agency in Online Experiments. The Japanese Journal of Psychonomic Science, 40, 190–194.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026a",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映 (2026). 中間報告（2）：日本におけるCOVID-19 パンデミック以降における感染脆弱意識（2020-24 年）. 東京都立大学人文学報, 522(4), 25–35.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026b",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "山田 祐樹・小杉 考司・国里 愛彦・分寺 杏介・後藤 崇志・橋本 泰央・工藤 大介・李 禕飛・眞嶋 良全・向井 智哉・野村 竜也・小口 真奈・七條 花恋・下司 忠大・高松 礼奈・竹橋 洋毅・竹下 昌志・浅野 良輔・福田 実奈…三浦 麻子 (2026). 大規模言語モデルの翻訳を評価する大規模共同研究: 心理尺度の人手–機械翻訳間の比較 [Preprint]. Jxiv.",
+                        "url": "https://doi.org/10.51094/jxiv.2056",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2023",
+                        "category": "non_peer_article",
+                        "year": "2023",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2023). 中間報告：日本におけるCOVID-19 パンデミック状況下における感染脆弱意識（2020-21 年）―2019 年以前との比較・Mini-K との関係の変化―. 東京都立大学人文学報, 519(4), 17–27.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026a",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛・朴 建映・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (3)－役割による規範的ステレオタイプの類似度の対象ジェンダー差－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026b",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "朴 建映・李 禕飛・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (2)－役割に求められる推奨的/禁止的規範的ステレオタイプの対象ジェンダーによる違い－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026c",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映・川島 千佳 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (1)－成人男性と成人女性の推奨的/禁止的規範的ステレオタイプ－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026d",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2026). AI-based cell tracking for analyzing collective dynamics in human keratinocyte populations [Poster presentation]. 33rd KSID Annual Meeting x 1st ISID APAC, Seoul, Korea.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026e",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., & Park, K. (2026). Sentence Embeddings as a Tool for Understanding Threat and Complementary Stereotypes in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026f",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., Taguchi, K., & Kotoku, J. (2026). The Shape of Beliefs: A Geometry- and Topology-Based Approach to Cultural Comparison [Poster presentation]. Computational Social Science Pre-conference of SPSP, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025a",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "堀 裕太・辻 拓将・李 禕飛・熊谷 仁・白石 憲史郎・古徳 純一 (2025). 因果表現モデルを用いた胸部X線画像のマーカー除去手法. 第130回日本医学物理学術大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025b",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "Li, Y., & Numazaki, M. (2025). The effect of disparity salience on the endorsement of conservatism ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Denver, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024a",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., Taguchi, K., Takata, T., & Kotoku, J. (2024). High-dimensional Data Visualizer: An integrated toolbox of visualizing high dimensional medical data [Poster presentation]. The 10th Japan-Korea Joint Meeting on Medical Physics, Nagoya, Japan.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024b",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., & Numazaki, M. (2024). The effects of priming of a threatening out-group on complementary stereotypes based on social status in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, San Diego, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023a",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Higuchi, H., Li, Y., Park, K., Inoue, K., & Kobayashi, T. (2023). Unconscious learning of orthographic regularity [Poster presentation]. Annual Meeting of the Cognitive Science Society, Sydney, Australia.",
+                        "url": "https://escholarship.org/uc/item/99t2n999",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023b",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Li, Y., Park, K., & Numazaki, M. (2023). Reconsidering Dual Model of Dehumanization Scale and Inferiority Feelings in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023c",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Park, K., Li, Y., & Numazaki, M. (2023). Effect of Inferiority Feelings on Dehumanization Toward Superior Targets [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2021",
+                        "category": "peer_presentation",
+                        "year": "2021",
+                        "text": "Li, Y., & Numazaki, M. (2021). The Effect of Disparity Salience on the Endorsement of Conservatism Ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Online.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2020",
+                        "category": "peer_presentation",
+                        "year": "2020",
+                        "text": "Li, Y., & Numazaki, M. (2020). Ecological Factors as Moderators of the Relationship between Aggression Priming and Aggressive and Defensive Behavior [Poster presentation]. Society for Personality and Social Psychology Conference, New Orleans, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2019",
+                        "category": "peer_presentation",
+                        "year": "2019",
+                        "text": "Li, Y., & Numazaki, M. (2019). Does Resource-Holding Potential Shape the Relationship between Semantics and Social Behavior? A Trial of Laboratory Measure [Poster presentation]. International Convention of Psychological Science (ICPS), Paris, France.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2026",
+                        "category": "non_peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛 (2026). 地理空間と信念空間の構造的ミスマッチ―位相的不一致指標を用いた世界価値観調査の分析―. 日本社会心理学会第67回大会, 大阪.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025a",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "李 禕飛・沼崎 誠 (2025). システム脅威が日本人男性のキャリア女性・家庭女性に対する好意に与える影響―交際状況の調整効果に関する検討―. 日本心理学会第89回大会, 仙台.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025b",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2025). ターゲットの性別と優れている領域がターゲットの非人間化に及ぼす影響: 20～30代の男性を参加者として検討. 日本社会心理学会第66回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025c",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2025). Development of AI-based tracking of densely packed cells. The 48th Annual Meeting of the Molecular Biology Society of Japan, Tokyo.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024a",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・沼崎 誠 (2024). 格差拡大が保守主義への支持に及ぼす効果―一般サンプルでの再検討―. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024b",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・朴 建映・沼崎 誠 (2024). システム脅威が高低地位者の幸福感の推測に及ぼす影響―一般サンプルにおける検討―. 日本心理学会第88回大会, 熊本.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024c",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2024). ターゲットの性別と優れている領域がターゲットへの非人間化に及ぼす影響: 20～30代の女性を参加者として検討. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2023",
+                        "category": "non_peer_presentation",
+                        "year": "2023",
+                        "text": "李 禕飛・沼崎 誠 (2023). 日本にとって脅威と知覚される国・地域に関するテキスト分析―脅威のタイプと性別に関する探索的検討―. 日本社会心理学会第64回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022a",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉・樋口 大樹・小林 哲生 (2022). オンライン実験における文字列の統計的規則の学習. 日本基礎心理学会第41回大会, 千葉.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022b",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉 (2022). オンライン実験による有効視野サイズの個人差を予測する要因の検討. 日本心理学会第86回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022c",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2022). 劣等感が優れたターゲットに対する非人間化に及ぼす影響―優れた領域とジェンダーの調整効果に関する検討―. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022d",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2022). 新型コロナウイルスパンデミック状況下における感染脆弱意識2. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022e",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "原田 悦子・澤田 知恭・小笹 朋哉・井上 和哉・李 禕飛・朴 建映 (2022). 有効視野課題における認知的制御と加齢変化. 日本心理学会大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021a",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "李 禕飛・沼崎 誠 (2021). 「攻撃」に関するプライミングが自動的な社会的行動に与える影響―生態学的要因に注目した検討―. 日本社会心理学会大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021b",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "朴 建映・李 禕飛・井上 和哉 (2021). キャッチ試行の導入はオンライン実験における顕在的主体感の測定を促進するか―遅延時間の効果による検討―. 日本認知心理学会第19回大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-1",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "15th out of 231 submissions (Top 7%). Depression Onset Prediction Using the WARN-D Dataset. CodaBench.",
+                        "url": "https://www.codabench.org/competitions/8190",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-2",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "824th out of 6,125 submissions (Top 14%). ROGII – Wellbore Geology Prediction. Kaggle.",
+                        "url": "https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction",
+                        "visible": true
+                    }
+                ]
+            },
+            "blog": {
+                "title": "BLOG",
+                "intro": "Recent appendices and posts from the research archive, plus my Digital Garden:",
+                "blogUrl": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/blog/",
+                "blogLabel": "Visit Full Archive Blog →",
+                "gardenUrl": "https://vldmr-notes.vercel.app/",
+                "gardenLabel": "Visit Digital Garden →",
+                "items": [
+                    {
+                        "id": "blog-1",
+                        "date": "2024/01/30",
+                        "title": "SPSP 2024 Appendix — Threatening Out-Group & Complementary Stereotypes",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2024/01/30/spsp-2024-appendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-2",
+                        "date": "2023/09/07",
+                        "title": "JSSP 2023 Appendix — Text Analysis on Perceived Threatening Regions",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2023/09/07/2023-jssp-apendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-3",
+                        "date": "2022/09/09",
+                        "title": "JPA 2022 Appendix — Useful Field of View Online Replication",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/09/appendix-of-presentation-at-jpa2022/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-4",
+                        "date": "2022/09/03",
+                        "title": "A New Start",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/03/a-new-start/",
+                        "visible": true
+                    }
+                ]
+            },
+            "contact": {
+                "title": "CONTACT",
+                "intro": "Initiate communication or explore external profiles:",
+                "items": [
+                    {
+                        "id": "ct-1",
+                        "kind": "email",
+                        "label": "E-Mail",
+                        "value": "rikihi1002@gmail.com",
+                        "url": "mailto:rikihi1002@gmail.com",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-2",
+                        "kind": "github",
+                        "label": "GitHub",
+                        "value": "@VldmrSlvdr",
+                        "url": "https://github.com/VldmrSlvdr",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-3",
+                        "kind": "web",
+                        "label": "Digital Garden",
+                        "value": "vldmr-notes.vercel.app",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-4",
+                        "kind": "web",
+                        "label": "Dev Notes",
+                        "value": "vldmrslvdr.github.io",
+                        "url": "https://vldmrslvdr.github.io/",
+                        "visible": true
+                    }
+                ]
+            }
+        },
+        "quoteAuthor": "Gilles Deleuze & Félix Guattari, Anti-Oedipus (1972)"
+    },
+    "jp": {
+        "title": "歡　迎　光　臨",
+        "subtitle": "Everything is a machine. Celestial machines, the stars or rainbows in the sky, alpine machine—all of them connected to those of his body. The continual whirr of machines…",
+        "menu": [
+            {
+                "id": "profile",
+                "label": "プロフィール",
+                "visible": true
+            },
+            {
+                "id": "projects",
+                "label": "プロジェクト",
+                "visible": true
+            },
+            {
+                "id": "publications",
+                "label": "研究業績",
+                "visible": true
+            },
+            {
+                "id": "blog",
+                "label": "ブログ",
+                "visible": true
+            },
+            {
+                "id": "contact",
+                "label": "連絡先",
+                "visible": true
+            }
+        ],
+        "sections": {
+            "profile": {
+                "title": "プロフィール",
+                "heroStats": {
+                    "name": "李 禕飛",
+                    "class": "Lv.{rand(1, 100)} 研究者",
+                    "hp": "100/100",
+                    "mp": "コーヒー",
+                    "sanity": "不安定",
+                    "attributes": {
+                        "筋力": 12,
+                        "知力": 18,
+                        "敏捷": 6,
+                        "運": 1
+                    }
+                },
+                "affiliation": "東京都立大学 人文科学研究科 人間科学専攻",
+                "experience": [
+                    {
+                        "id": "exp-1",
+                        "period": "2024 – 現在",
+                        "org": "葛飾区医師会附属看護専門学校",
+                        "role": "非常勤講師（心理学）",
+                        "desc": "看護学生向けの心理学講義を担当。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-2",
+                        "period": "2023 – 現在",
+                        "org": "帝京大学 医学物理グループ / 学術変革領域(A) データ記述科学",
+                        "role": "研究補助（RA）",
+                        "desc": "3D点群の深層学習とデータ分析、高次元データ可視化ツールの開発、医療データへの位相的データ解析（TDA）の応用。",
+                        "url": "https://teikyomedicalphysics.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-3",
+                        "period": "2020 – 現在",
+                        "org": "東京都立大学",
+                        "role": "研究補助（RA）",
+                        "desc": "Python・JavaScriptによる心理実験プログラム作成、オンライン調査設計・データ収集、学会発表および論文共著。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-4",
+                        "period": "2024 – 2025",
+                        "org": "昭和女子大学",
+                        "role": "ティーチング・アシスタント（TA）",
+                        "desc": "Rによるデータ分析指導および社会調査実習のグループワーク支援。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-5",
+                        "period": "2023 – 現在",
+                        "org": "専修大学（リモート）",
+                        "role": "ティーチング・アシスタント（TA）",
+                        "desc": "データ処理演習のサポート。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-6",
+                        "period": "2020 – 現在",
+                        "org": "東京都立大学",
+                        "role": "ティーチング・アシスタント（TA）",
+                        "desc": "Python・Rを用いたWebスクレイピング、データ整形・分析指導、KH Coderを用いたテキスト分析実習支援。",
+                        "visible": true
+                    }
+                ],
+                "education": [
+                    {
+                        "id": "edu-1",
+                        "period": "2019 – 現在",
+                        "org": "東京都立大学",
+                        "role": "博士後期課程・人文科学研究科 人間科学専攻",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-2",
+                        "period": "2017 – 2019",
+                        "org": "東京都立大学",
+                        "role": "修士（心理学）・人文科学研究科 人間科学専攻",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-3",
+                        "period": "2011 – 2015",
+                        "org": "重慶大学",
+                        "role": "学士（工学）・材料科学工程学院",
+                        "desc": "",
+                        "visible": true
+                    }
+                ],
+                "interests": [
+                    {
+                        "id": "int-1",
+                        "text": "攻撃行動・身体性（embodiment）・行動プライミング",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-2",
+                        "text": "イデオロギー・集団間葛藤・対人認知",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-3",
+                        "text": "統計的学習・有効視野（UFOV）・運動主体感",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-4",
+                        "text": "位相的データ解析（TDA）・高次元データ可視化",
+                        "visible": true
+                    }
+                ],
+                "skills": [
+                    {
+                        "id": "sk-1",
+                        "category": "データ分析",
+                        "items": "R, Python",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-2",
+                        "category": "機械学習",
+                        "items": "コンピュータビジョン, NLP, AI for Science",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-3",
+                        "category": "実験作成",
+                        "items": "Inquisit, PsychoPy, Lab.js",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-5",
+                        "category": "言語",
+                        "items": "中国語（母語）, 日本語（流暢）, 英語（堪能）, ドイツ語・ロシア語（初級）",
+                        "visible": true
+                    }
+                ]
+            },
+            "projects": {
+                "title": "プロジェクト",
+                "items": [
+                    {
+                        "id": "proj-1",
+                        "title": "HDD Visualizer",
+                        "desc": "医療・行動科学の高次元データを可視化するための統合ツールボックス。",
+                        "tag": "3D / HIGH-DIM VIZ",
+                        "preview": "hdd",
+                        "url": "https://github.com/VldmrSlvdr/hdd_visualizer",
+                        "linkLabel": "GitHubで見る →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-2",
+                        "title": "EtRecord",
+                        "desc": "Pupilデバイスで計測した視線追跡データの前処理・可視化ツール。",
+                        "tag": "EYE-TRACKING",
+                        "preview": "etrecord",
+                        "url": "https://github.com/VldmrSlvdr/etrecord",
+                        "linkLabel": "GitHubで見る →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-3",
+                        "title": "Online Psy Exp Template",
+                        "desc": "lab.jsで構築したオンライン心理実験のテンプレートJSON集。",
+                        "tag": "LAB.JS TEMPLATE",
+                        "preview": "psy",
+                        "url": "https://github.com/VldmrSlvdr/online-psy-experiment-template",
+                        "linkLabel": "GitHubで見る →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-4",
+                        "title": "Digital Garden",
+                        "desc": "研究メモ・読書記録・技術ノートをまとめたデジタルガーデン。",
+                        "tag": "KNOWLEDGE BASE",
+                        "preview": "hdd",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "linkLabel": "Digital Gardenを見る →",
+                        "visible": true
+                    }
+                ]
+            },
+            "publications": {
+                "title": "研究業績",
+                "items": [
+                    {
+                        "id": "pub-gt-2025",
+                        "category": "guest_talk",
+                        "year": "2025",
+                        "text": "李 禕飛 (2025, Dec). センサーと画像で拓く次世代医療AI. 徳島大学医歯学研究部公開シンポジウム, 日本 (徳島).",
+                        "url": "https://www.tokushima-u.ac.jp/med/docs/65562.html",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-art-2022",
+                        "category": "article",
+                        "year": "2022",
+                        "text": "Park, K., Li, Y., & Inoue, K. (2022). Seriously Participated? Including Catch Trials Does Not in Itself Improve the Assessment of Explicit Sense of Agency in Online Experiments. The Japanese Journal of Psychonomic Science, 40, 190–194.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026a",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映 (2026). 中間報告（2）：日本におけるCOVID-19 パンデミック以降における感染脆弱意識（2020-24 年）. 東京都立大学人文学報, 522(4), 25–35.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026b",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "山田 祐樹・小杉 考司・国里 愛彦・分寺 杏介・後藤 崇志・橋本 泰央・工藤 大介・李 禕飛・眞嶋 良全・向井 智哉・野村 竜也・小口 真奈・七條 花恋・下司 忠大・高松 礼奈・竹橋 洋毅・竹下 昌志・浅野 良輔・福田 実奈…三浦 麻子 (2026). 大規模言語モデルの翻訳を評価する大規模共同研究: 心理尺度の人手–機械翻訳間の比較 [Preprint]. Jxiv.",
+                        "url": "https://doi.org/10.51094/jxiv.2056",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2023",
+                        "category": "non_peer_article",
+                        "year": "2023",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2023). 中間報告：日本におけるCOVID-19 パンデミック状況下における感染脆弱意識（2020-21 年）―2019 年以前との比較・Mini-K との関係の変化―. 東京都立大学人文学報, 519(4), 17–27.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026a",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛・朴 建映・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (3)－役割による規範的ステレオタイプの類似度の対象ジェンダー差－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026b",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "朴 建映・李 禕飛・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (2)－役割に求められる推奨的/禁止的規範的ステレオタイプの対象ジェンダーによる違い－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026c",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映・川島 千佳 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (1)－成人男性と成人女性の推奨的/禁止的規範的ステレオタイプ－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026d",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2026). AI-based cell tracking for analyzing collective dynamics in human keratinocyte populations [Poster presentation]. 33rd KSID Annual Meeting x 1st ISID APAC, Seoul, Korea.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026e",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., & Park, K. (2026). Sentence Embeddings as a Tool for Understanding Threat and Complementary Stereotypes in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026f",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., Taguchi, K., & Kotoku, J. (2026). The Shape of Beliefs: A Geometry- and Topology-Based Approach to Cultural Comparison [Poster presentation]. Computational Social Science Pre-conference of SPSP, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025a",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "堀 裕太・辻 拓将・李 禕飛・熊谷 仁・白石 憲史郎・古徳 純一 (2025). 因果表現モデルを用いた胸部X線画像のマーカー除去手法. 第130回日本医学物理学術大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025b",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "Li, Y., & Numazaki, M. (2025). The effect of disparity salience on the endorsement of conservatism ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Denver, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024a",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., Taguchi, K., Takata, T., & Kotoku, J. (2024). High-dimensional Data Visualizer: An integrated toolbox of visualizing high dimensional medical data [Poster presentation]. The 10th Japan-Korea Joint Meeting on Medical Physics, Nagoya, Japan.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024b",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., & Numazaki, M. (2024). The effects of priming of a threatening out-group on complementary stereotypes based on social status in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, San Diego, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023a",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Higuchi, H., Li, Y., Park, K., Inoue, K., & Kobayashi, T. (2023). Unconscious learning of orthographic regularity [Poster presentation]. Annual Meeting of the Cognitive Science Society, Sydney, Australia.",
+                        "url": "https://escholarship.org/uc/item/99t2n999",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023b",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Li, Y., Park, K., & Numazaki, M. (2023). Reconsidering Dual Model of Dehumanization Scale and Inferiority Feelings in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023c",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Park, K., Li, Y., & Numazaki, M. (2023). Effect of Inferiority Feelings on Dehumanization Toward Superior Targets [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2021",
+                        "category": "peer_presentation",
+                        "year": "2021",
+                        "text": "Li, Y., & Numazaki, M. (2021). The Effect of Disparity Salience on the Endorsement of Conservatism Ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Online.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2020",
+                        "category": "peer_presentation",
+                        "year": "2020",
+                        "text": "Li, Y., & Numazaki, M. (2020). Ecological Factors as Moderators of the Relationship between Aggression Priming and Aggressive and Defensive Behavior [Poster presentation]. Society for Personality and Social Psychology Conference, New Orleans, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2019",
+                        "category": "peer_presentation",
+                        "year": "2019",
+                        "text": "Li, Y., & Numazaki, M. (2019). Does Resource-Holding Potential Shape the Relationship between Semantics and Social Behavior? A Trial of Laboratory Measure [Poster presentation]. International Convention of Psychological Science (ICPS), Paris, France.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2026",
+                        "category": "non_peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛 (2026). 地理空間と信念空間の構造的ミスマッチ―位相的不一致指標を用いた世界価値観調査の分析―. 日本社会心理学会第67回大会, 大阪.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025a",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "李 禕飛・沼崎 誠 (2025). システム脅威が日本人男性のキャリア女性・家庭女性に対する好意に与える影響―交際状況の調整効果に関する検討―. 日本心理学会第89回大会, 仙台.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025b",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2025). ターゲットの性別と優れている領域がターゲットの非人間化に及ぼす影響: 20～30代の男性を参加者として検討. 日本社会心理学会第66回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025c",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2025). Development of AI-based tracking of densely packed cells. The 48th Annual Meeting of the Molecular Biology Society of Japan, Tokyo.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024a",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・沼崎 誠 (2024). 格差拡大が保守主義への支持に及ぼす効果―一般サンプルでの再検討―. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024b",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・朴 建映・沼崎 誠 (2024). システム脅威が高低地位者の幸福感の推測に及ぼす影響―一般サンプルにおける検討―. 日本心理学会第88回大会, 熊本.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024c",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2024). ターゲットの性別と優れている領域がターゲットへの非人間化に及ぼす影響: 20～30代の女性を参加者として検討. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2023",
+                        "category": "non_peer_presentation",
+                        "year": "2023",
+                        "text": "李 禕飛・沼崎 誠 (2023). 日本にとって脅威と知覚される国・地域に関するテキスト分析―脅威のタイプと性別に関する探索的検討―. 日本社会心理学会第64回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022a",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉・樋口 大樹・小林 哲生 (2022). オンライン実験における文字列の統計的規則の学習. 日本基礎心理学会第41回大会, 千葉.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022b",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉 (2022). オンライン実験による有効視野サイズの個人差を予測する要因の検討. 日本心理学会第86回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022c",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2022). 劣等感が優れたターゲットに対する非人間化に及ぼす影響―優れた領域とジェンダーの調整効果に関する検討―. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022d",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2022). 新型コロナウイルスパンデミック状況下における感染脆弱意識2. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022e",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "原田 悦子・澤田 知恭・小笹 朋哉・井上 和哉・李 禕飛・朴 建映 (2022). 有効視野課題における認知的制御と加齢変化. 日本心理学会大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021a",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "李 禕飛・沼崎 誠 (2021). 「攻撃」に関するプライミングが自動的な社会的行動に与える影響―生態学的要因に注目した検討―. 日本社会心理学会大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021b",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "朴 建映・李 禕飛・井上 和哉 (2021). キャッチ試行の導入はオンライン実験における顕在的主体感の測定を促進するか―遅延時間の効果による検討―. 日本認知心理学会第19回大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-1",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "15th out of 231 submissions (Top 7%). Depression Onset Prediction Using the WARN-D Dataset. CodaBench.",
+                        "url": "https://www.codabench.org/competitions/8190",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-2",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "824th out of 6,125 submissions (Top 14%). ROGII – Wellbore Geology Prediction. Kaggle.",
+                        "url": "https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction",
+                        "visible": true
+                    }
+                ]
+            },
+            "blog": {
+                "title": "ブログ",
+                "intro": "学会発表の補足資料アーカイブおよびDigital Garden：",
+                "blogUrl": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/blog/",
+                "blogLabel": "アーカイブブログ全体を見る →",
+                "gardenUrl": "https://vldmr-notes.vercel.app/",
+                "gardenLabel": "Digital Gardenを見る →",
+                "items": [
+                    {
+                        "id": "blog-1",
+                        "date": "2024/01/30",
+                        "title": "SPSP 2024 Appendix（ポスター補足資料）",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2024/01/30/spsp-2024-appendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-2",
+                        "date": "2023/09/07",
+                        "title": "JSSP 2023 Appendix（テキスト分析補足資料）",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2023/09/07/2023-jssp-apendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-3",
+                        "date": "2022/09/09",
+                        "title": "JPA 2022 Appendix（有効視野オンライン実験）",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/09/appendix-of-presentation-at-jpa2022/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-4",
+                        "date": "2022/09/03",
+                        "title": "A New Start",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/03/a-new-start/",
+                        "visible": true
+                    }
+                ]
+            },
+            "contact": {
+                "title": "連絡先",
+                "intro": "お問い合わせ・外部リンク：",
+                "items": [
+                    {
+                        "id": "ct-1",
+                        "kind": "email",
+                        "label": "E-Mail",
+                        "value": "rikihi1002@gmail.com",
+                        "url": "mailto:rikihi1002@gmail.com",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-2",
+                        "kind": "github",
+                        "label": "GitHub",
+                        "value": "@VldmrSlvdr",
+                        "url": "https://github.com/VldmrSlvdr",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-3",
+                        "kind": "web",
+                        "label": "Digital Garden",
+                        "value": "vldmr-notes.vercel.app",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-4",
+                        "kind": "web",
+                        "label": "Dev Notes",
+                        "value": "vldmrslvdr.github.io",
+                        "url": "https://vldmrslvdr.github.io/",
+                        "visible": true
+                    }
+                ]
+            }
+        },
+        "quoteAuthor": "Gilles Deleuze & Félix Guattari『アンチ・オイディプス』(1972)"
+    },
+    "cn": {
+        "title": "歡　迎　光　臨",
+        "subtitle": "Everything is a machine. Celestial machines, the stars or rainbows in the sky, alpine machine—all of them connected to those of his body. The continual whirr of machines…",
+        "menu": [
+            {
+                "id": "profile",
+                "label": "个人资料",
+                "visible": true
+            },
+            {
+                "id": "projects",
+                "label": "项目",
+                "visible": true
+            },
+            {
+                "id": "publications",
+                "label": "研究成果",
+                "visible": true
+            },
+            {
+                "id": "blog",
+                "label": "博客",
+                "visible": true
+            },
+            {
+                "id": "contact",
+                "label": "联系方式",
+                "visible": true
+            }
+        ],
+        "sections": {
+            "profile": {
+                "title": "个人资料",
+                "heroStats": {
+                    "name": "李 祎飞",
+                    "class": "Lv.{rand(1, 100)} 研究员",
+                    "hp": "100/100",
+                    "mp": "咖啡",
+                    "sanity": "波动中",
+                    "attributes": {
+                        "力量": 12,
+                        "智力": 18,
+                        "敏捷": 6,
+                        "幸运": 1
+                    }
+                },
+                "affiliation": "东京都立大学 人文科学研究科 人类科学专业",
+                "experience": [
+                    {
+                        "id": "exp-1",
+                        "period": "2024 – 现在",
+                        "org": "葛饰区医师会附属看护专门学校",
+                        "role": "兼职讲师（心理学）",
+                        "desc": "讲授心理学相关课程。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-2",
+                        "period": "2023 – 现在",
+                        "org": "帝京大学 医学物理组 / 文部科学省学术变革领域(A) 数据描述科学",
+                        "role": "研究助理（RA）",
+                        "desc": "3D点云深度学习与数据分析、高维数据可视化工具开发、拓扑数据分析（TDA）在医学数据中的应用。",
+                        "url": "https://teikyomedicalphysics.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-3",
+                        "period": "2020 – 现在",
+                        "org": "东京都立大学",
+                        "role": "研究助理（RA）",
+                        "desc": "使用 Python 与 JavaScript 编写心理实验程序、搭建在线调查、数据收集、撰写会议海报与合作论文。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-4",
+                        "period": "2024 – 2025",
+                        "org": "昭和女子大学",
+                        "role": "教学助理（TA）",
+                        "desc": "讲授基于 R 的数据分析软件使用并指导社会调查小组课题。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-5",
+                        "period": "2023 – 现在",
+                        "org": "专修大学（远程）",
+                        "role": "教学助理（TA）",
+                        "desc": "辅导数据处理实践课程。",
+                        "visible": true
+                    },
+                    {
+                        "id": "exp-6",
+                        "period": "2020 – 现在",
+                        "org": "东京都立大学",
+                        "role": "教学助理（TA）",
+                        "desc": "Python / R 网络数据采集、数据清洗与统计分析指导，以及基于 KH Coder 的文本分析小组指导。",
+                        "visible": true
+                    }
+                ],
+                "education": [
+                    {
+                        "id": "edu-1",
+                        "period": "2019 – 现在",
+                        "org": "东京都立大学",
+                        "role": "博士后期课程 · 人文科学研究科 人类科学专业",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-2",
+                        "period": "2017 – 2019",
+                        "org": "东京都立大学",
+                        "role": "硕士（心理学）· 人文科学研究科 人类科学专业",
+                        "desc": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "edu-3",
+                        "period": "2011 – 2015",
+                        "org": "重庆大学",
+                        "role": "工学学士 · 材料科学与工程学院",
+                        "desc": "",
+                        "visible": true
+                    }
+                ],
+                "interests": [
+                    {
+                        "id": "int-1",
+                        "text": "攻击行为、具身认知与行为启动效应",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-2",
+                        "text": "意识形态、群际冲突与人际认知",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-3",
+                        "text": "统计学习、有效视野（UFOV）与主体感",
+                        "visible": true
+                    },
+                    {
+                        "id": "int-4",
+                        "text": "拓扑数据分析（TDA）与高维数据可视化",
+                        "visible": true
+                    }
+                ],
+                "skills": [
+                    {
+                        "id": "sk-1",
+                        "category": "数据与统计",
+                        "items": "R, Python",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-2",
+                        "category": "机器学习",
+                        "items": "计算机视觉 (CV), NLP, AI for Science",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-3",
+                        "category": "实验编程",
+                        "items": "Inquisit, PsychoPy, Lab.js",
+                        "visible": true
+                    },
+                    {
+                        "id": "sk-5",
+                        "category": "语言",
+                        "items": "中文（母语）, 日语（流利）, 英语（熟练）, 德语与俄语（初级）",
+                        "visible": true
+                    }
+                ]
+            },
+            "projects": {
+                "title": "项目",
+                "items": [
+                    {
+                        "id": "proj-1",
+                        "title": "HDD Visualizer",
+                        "desc": "用于可视化医学与行为高维数据的集成工具箱。",
+                        "tag": "3D / HIGH-DIM VIZ",
+                        "preview": "hdd",
+                        "url": "https://github.com/VldmrSlvdr/hdd_visualizer",
+                        "linkLabel": "在 GitHub 上查看 →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-2",
+                        "title": "EtRecord",
+                        "desc": "用于处理与可视化 Pupil 眼动仪数据的工具。",
+                        "tag": "EYE-TRACKING",
+                        "preview": "etrecord",
+                        "url": "https://github.com/VldmrSlvdr/etrecord",
+                        "linkLabel": "在 GitHub 上查看 →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-3",
+                        "title": "Online Psy Exp Template",
+                        "desc": "基于 lab.js 构建的在线心理实验模板 .json 文件集。",
+                        "tag": "LAB.JS TEMPLATE",
+                        "preview": "psy",
+                        "url": "https://github.com/VldmrSlvdr/online-psy-experiment-template",
+                        "linkLabel": "在 GitHub 上查看 →",
+                        "visible": true
+                    },
+                    {
+                        "id": "proj-4",
+                        "title": "Digital Garden",
+                        "desc": "个人知识花园：研究笔记、文献思考与技术探索。",
+                        "tag": "KNOWLEDGE BASE",
+                        "preview": "hdd",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "linkLabel": "访问数字花园 →",
+                        "visible": true
+                    }
+                ]
+            },
+            "publications": {
+                "title": "研究成果",
+                "items": [
+                    {
+                        "id": "pub-gt-2025",
+                        "category": "guest_talk",
+                        "year": "2025",
+                        "text": "李 禕飛 (2025, Dec). センサーと画像で拓く次世代医療AI. 徳島大学医歯学研究部公開シンポジウム, 日本 (徳島).",
+                        "url": "https://www.tokushima-u.ac.jp/med/docs/65562.html",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-art-2022",
+                        "category": "article",
+                        "year": "2022",
+                        "text": "Park, K., Li, Y., & Inoue, K. (2022). Seriously Participated? Including Catch Trials Does Not in Itself Improve the Assessment of Explicit Sense of Agency in Online Experiments. The Japanese Journal of Psychonomic Science, 40, 190–194.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026a",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映 (2026). 中間報告（2）：日本におけるCOVID-19 パンデミック以降における感染脆弱意識（2020-24 年）. 東京都立大学人文学報, 522(4), 25–35.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2026b",
+                        "category": "non_peer_article",
+                        "year": "2026",
+                        "text": "山田 祐樹・小杉 考司・国里 愛彦・分寺 杏介・後藤 崇志・橋本 泰央・工藤 大介・李 禕飛・眞嶋 良全・向井 智哉・野村 竜也・小口 真奈・七條 花恋・下司 忠大・高松 礼奈・竹橋 洋毅・竹下 昌志・浅野 良輔・福田 実奈…三浦 麻子 (2026). 大規模言語モデルの翻訳を評価する大規模共同研究: 心理尺度の人手–機械翻訳間の比較 [Preprint]. Jxiv.",
+                        "url": "https://doi.org/10.51094/jxiv.2056",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npa-2023",
+                        "category": "non_peer_article",
+                        "year": "2023",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2023). 中間報告：日本におけるCOVID-19 パンデミック状況下における感染脆弱意識（2020-21 年）―2019 年以前との比較・Mini-K との関係の変化―. 東京都立大学人文学報, 519(4), 17–27.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026a",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛・朴 建映・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (3)－役割による規範的ステレオタイプの類似度の対象ジェンダー差－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026b",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "朴 建映・李 禕飛・川島 千佳・沼崎 誠 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (2)－役割に求められる推奨的/禁止的規範的ステレオタイプの対象ジェンダーによる違い－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026c",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "沼崎 誠・李 禕飛・朴 建映・川島 千佳 (2026). 日本における規範的ジェンダー・ステレオタイプの研究 (1)－成人男性と成人女性の推奨的/禁止的規範的ステレオタイプ－. 日本心理学会第90回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026d",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2026). AI-based cell tracking for analyzing collective dynamics in human keratinocyte populations [Poster presentation]. 33rd KSID Annual Meeting x 1st ISID APAC, Seoul, Korea.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026e",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., & Park, K. (2026). Sentence Embeddings as a Tool for Understanding Threat and Complementary Stereotypes in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2026f",
+                        "category": "peer_presentation",
+                        "year": "2026",
+                        "text": "Li, Y., Taguchi, K., & Kotoku, J. (2026). The Shape of Beliefs: A Geometry- and Topology-Based Approach to Cultural Comparison [Poster presentation]. Computational Social Science Pre-conference of SPSP, Chicago, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025a",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "堀 裕太・辻 拓将・李 禕飛・熊谷 仁・白石 憲史郎・古徳 純一 (2025). 因果表現モデルを用いた胸部X線画像のマーカー除去手法. 第130回日本医学物理学術大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2025b",
+                        "category": "peer_presentation",
+                        "year": "2025",
+                        "text": "Li, Y., & Numazaki, M. (2025). The effect of disparity salience on the endorsement of conservatism ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Denver, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024a",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., Taguchi, K., Takata, T., & Kotoku, J. (2024). High-dimensional Data Visualizer: An integrated toolbox of visualizing high dimensional medical data [Poster presentation]. The 10th Japan-Korea Joint Meeting on Medical Physics, Nagoya, Japan.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2024b",
+                        "category": "peer_presentation",
+                        "year": "2024",
+                        "text": "Li, Y., & Numazaki, M. (2024). The effects of priming of a threatening out-group on complementary stereotypes based on social status in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, San Diego, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023a",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Higuchi, H., Li, Y., Park, K., Inoue, K., & Kobayashi, T. (2023). Unconscious learning of orthographic regularity [Poster presentation]. Annual Meeting of the Cognitive Science Society, Sydney, Australia.",
+                        "url": "https://escholarship.org/uc/item/99t2n999",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023b",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Li, Y., Park, K., & Numazaki, M. (2023). Reconsidering Dual Model of Dehumanization Scale and Inferiority Feelings in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2023c",
+                        "category": "peer_presentation",
+                        "year": "2023",
+                        "text": "Park, K., Li, Y., & Numazaki, M. (2023). Effect of Inferiority Feelings on Dehumanization Toward Superior Targets [Poster presentation]. Society for Personality and Social Psychology Conference, Atlanta, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2021",
+                        "category": "peer_presentation",
+                        "year": "2021",
+                        "text": "Li, Y., & Numazaki, M. (2021). The Effect of Disparity Salience on the Endorsement of Conservatism Ideology in Japan [Poster presentation]. Society for Personality and Social Psychology Conference, Online.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2020",
+                        "category": "peer_presentation",
+                        "year": "2020",
+                        "text": "Li, Y., & Numazaki, M. (2020). Ecological Factors as Moderators of the Relationship between Aggression Priming and Aggressive and Defensive Behavior [Poster presentation]. Society for Personality and Social Psychology Conference, New Orleans, US.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-pr-2019",
+                        "category": "peer_presentation",
+                        "year": "2019",
+                        "text": "Li, Y., & Numazaki, M. (2019). Does Resource-Holding Potential Shape the Relationship between Semantics and Social Behavior? A Trial of Laboratory Measure [Poster presentation]. International Convention of Psychological Science (ICPS), Paris, France.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2026",
+                        "category": "non_peer_presentation",
+                        "year": "2026",
+                        "text": "李 禕飛 (2026). 地理空間と信念空間の構造的ミスマッチ―位相的不一致指標を用いた世界価値観調査の分析―. 日本社会心理学会第67回大会, 大阪.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025a",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "李 禕飛・沼崎 誠 (2025). システム脅威が日本人男性のキャリア女性・家庭女性に対する好意に与える影響―交際状況の調整効果に関する検討―. 日本心理学会第89回大会, 仙台.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025b",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2025). ターゲットの性別と優れている領域がターゲットの非人間化に及ぼす影響: 20～30代の男性を参加者として検討. 日本社会心理学会第66回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2025c",
+                        "category": "non_peer_presentation",
+                        "year": "2025",
+                        "text": "Taguchi, K., Li, Y., Ankyu, T., Nanba, D., & Kotoku, J. (2025). Development of AI-based tracking of densely packed cells. The 48th Annual Meeting of the Molecular Biology Society of Japan, Tokyo.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024a",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・沼崎 誠 (2024). 格差拡大が保守主義への支持に及ぼす効果―一般サンプルでの再検討―. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024b",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "李 禕飛・朴 建映・沼崎 誠 (2024). システム脅威が高低地位者の幸福感の推測に及ぼす影響―一般サンプルにおける検討―. 日本心理学会第88回大会, 熊本.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2024c",
+                        "category": "non_peer_presentation",
+                        "year": "2024",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2024). ターゲットの性別と優れている領域がターゲットへの非人間化に及ぼす影響: 20～30代の女性を参加者として検討. 日本社会心理学会第65回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2023",
+                        "category": "non_peer_presentation",
+                        "year": "2023",
+                        "text": "李 禕飛・沼崎 誠 (2023). 日本にとって脅威と知覚される国・地域に関するテキスト分析―脅威のタイプと性別に関する探索的検討―. 日本社会心理学会第64回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022a",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉・樋口 大樹・小林 哲生 (2022). オンライン実験における文字列の統計的規則の学習. 日本基礎心理学会第41回大会, 千葉.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022b",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "李 禕飛・朴 建映・井上 和哉 (2022). オンライン実験による有効視野サイズの個人差を予測する要因の検討. 日本心理学会第86回大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022c",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "朴 建映・李 禕飛・沼崎 誠 (2022). 劣等感が優れたターゲットに対する非人間化に及ぼす影響―優れた領域とジェンダーの調整効果に関する検討―. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022d",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "沼崎 誠・中井 彩香・李 禕飛・朴 建映・松崎 圭佑 (2022). 新型コロナウイルスパンデミック状況下における感染脆弱意識2. 日本社会心理学会第63回大会, 京都.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2022e",
+                        "category": "non_peer_presentation",
+                        "year": "2022",
+                        "text": "原田 悦子・澤田 知恭・小笹 朋哉・井上 和哉・李 禕飛・朴 建映 (2022). 有効視野課題における認知的制御と加齢変化. 日本心理学会大会, 東京.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021a",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "李 禕飛・沼崎 誠 (2021). 「攻撃」に関するプライミングが自動的な社会的行動に与える影響―生態学的要因に注目した検討―. 日本社会心理学会大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-npr-2021b",
+                        "category": "non_peer_presentation",
+                        "year": "2021",
+                        "text": "朴 建映・李 禕飛・井上 和哉 (2021). キャッチ試行の導入はオンライン実験における顕在的主体感の測定を促進するか―遅延時間の効果による検討―. 日本認知心理学会第19回大会, Web開催.",
+                        "url": "",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-1",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "15th out of 231 submissions (Top 7%). Depression Onset Prediction Using the WARN-D Dataset. CodaBench.",
+                        "url": "https://www.codabench.org/competitions/8190",
+                        "visible": true
+                    },
+                    {
+                        "id": "pub-comp-2",
+                        "category": "competition",
+                        "year": "2025",
+                        "text": "824th out of 6,125 submissions (Top 14%). ROGII – Wellbore Geology Prediction. Kaggle.",
+                        "url": "https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction",
+                        "visible": true
+                    }
+                ]
+            },
+            "blog": {
+                "title": "博客",
+                "intro": "会议海报附录与归档文章，以及我的数字花园：",
+                "blogUrl": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/blog/",
+                "blogLabel": "访问完整归档博客 →",
+                "gardenUrl": "https://vldmr-notes.vercel.app/",
+                "gardenLabel": "访问数字花园 →",
+                "items": [
+                    {
+                        "id": "blog-1",
+                        "date": "2024/01/30",
+                        "title": "SPSP 2024 附录 — 威胁外群启动与互补刻板印象",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2024/01/30/spsp-2024-appendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-2",
+                        "date": "2023/09/07",
+                        "title": "JSSP 2023 附录 — 威胁感知地区的文本分析",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2023/09/07/2023-jssp-apendix/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-3",
+                        "date": "2022/09/09",
+                        "title": "JPA 2022 附录 — 在线有效视野实验复现",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/09/appendix-of-presentation-at-jpa2022/",
+                        "visible": true
+                    },
+                    {
+                        "id": "blog-4",
+                        "date": "2022/09/03",
+                        "title": "A New Start",
+                        "url": "https://tmusocialpsy.sakura.ne.jp/li/home/index.php/2022/09/03/a-new-start/",
+                        "visible": true
+                    }
+                ]
+            },
+            "contact": {
+                "title": "联系方式",
+                "intro": "发起通信或访问外部主页：",
+                "items": [
+                    {
+                        "id": "ct-1",
+                        "kind": "email",
+                        "label": "E-Mail",
+                        "value": "rikihi1002@gmail.com",
+                        "url": "mailto:rikihi1002@gmail.com",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-2",
+                        "kind": "github",
+                        "label": "GitHub",
+                        "value": "@VldmrSlvdr",
+                        "url": "https://github.com/VldmrSlvdr",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-3",
+                        "kind": "web",
+                        "label": "Digital Garden",
+                        "value": "vldmr-notes.vercel.app",
+                        "url": "https://vldmr-notes.vercel.app/",
+                        "visible": true
+                    },
+                    {
+                        "id": "ct-4",
+                        "kind": "web",
+                        "label": "开发笔记",
+                        "value": "vldmrslvdr.github.io",
+                        "url": "https://vldmrslvdr.github.io/",
+                        "visible": true
+                    }
+                ]
+            }
+        },
+        "quoteAuthor": "Gilles Deleuze & Félix Guattari《反俄狄浦斯》(1972)"
+    }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sinthome">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Yifei Li (Aufheben | Sinthome) — Psychology Researcher, Medical Physics ML Assistant, and Indie Dev. Explore an interactive high-res risograph pixel-art portfolio & Markdown blog.">
+    <meta name="author" content="Yifei Li">
+    <title>Aufheben | Sinthome — Yifei Li</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Full-Viewport High-Res Risograph Pixel-Art Interactive World -->
+    <div id="world-stage" class="world-stage">
+        <canvas id="world-canvas" aria-label="Interactive high-resolution pixel-art machine garden"></canvas>
+        <div id="world-labels" class="world-labels" aria-hidden="false"></div>
+    </div>
+
+    <!-- Top Floating Pixel HUD -->
+    <header class="top-hud">
+        <div class="hud-left">
+            <button id="brand-btn" class="pixel-chip brand-chip" title="Center camera on Plaza">
+                <img src="./asset/figure.png" alt="Yifei Li pixel bear" class="brand-avatar">
+                <div class="brand-text">
+                    <span class="brand-name" id="hud-name">YIFEI LI</span>
+                    <span class="brand-sub" id="hud-sub">AUFHEBEN // SINTHOME</span>
+                </div>
+            </button>
+            <div id="caffeine-badge" class="pixel-chip caffeine-chip hidden" aria-live="polite">
+                ☕ <span id="caffeine-timer">SPEED UP!</span>
+            </div>
+            <div id="fish-badge" class="pixel-chip caffeine-chip hidden" aria-live="polite" title="Fish caught at the Koi Pond">
+                🎣 <span id="fish-count">0</span>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <div class="pixel-group view-toggle" role="group" aria-label="View Mode">
+                <button id="btn-mode-world" class="hud-btn active" data-mode="world">🗺 <span data-i18n="worldMode">WORLD</span></button>
+                <button id="btn-mode-overview" class="hud-btn" data-mode="overview">☰ <span data-i18n="overviewMode">OVERVIEW</span></button>
+            </div>
+
+            <button id="theme-btn" class="hud-btn" title="Switch Visual Theme">
+                <span id="theme-icon">⚙️</span> <span id="theme-label">SINTHOME</span>
+            </button>
+
+            <button id="sound-btn" class="hud-btn icon-only" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+
+            <div class="pixel-group lang-toggle" role="group" aria-label="Language">
+                <button class="hud-btn lang-btn" data-lang="en">EN</button>
+                <button class="hud-btn lang-btn" data-lang="jp">日本語</button>
+                <button class="hud-btn lang-btn" data-lang="cn">中文</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Non-blocking Welcome Floating Card (with Risograph Plate Accent) -->
+    <aside id="welcome-card" class="welcome-card" aria-label="Welcome">
+        <button id="welcome-close" class="welcome-close" aria-label="Dismiss welcome">×</button>
+        <div class="welcome-plate">
+            <img src="./asset/psycho-banner.jpg" alt="Psycho Abgehen motif" class="welcome-strip">
+        </div>
+        <div class="welcome-kicker" id="welcome-title">歡　迎　光　臨</div>
+        <blockquote class="epigraph-quote">
+            <p class="welcome-quote" id="welcome-quote"></p>
+            <cite class="epigraph-cite" id="welcome-cite"></cite>
+        </blockquote>
+        <div class="welcome-hints">
+            <span class="key-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span data-i18n="hintMove">Move</span></span>
+            <span class="key-hint">🖱 <span data-i18n="hintClick">Click ground or buildings</span></span>
+            <span class="key-hint"><kbd>1</kbd>–<kbd>5</kbd> <span data-i18n="hintJump">Quick Jump</span></span>
+        </div>
+    </aside>
+
+    <!-- Proximity Action Pill -->
+    <div id="proximity-prompt" class="proximity-prompt hidden">
+        <button id="proximity-btn" class="proximity-btn">
+            <kbd id="proximity-key">E</kbd> <span id="proximity-text">ENTER</span>
+        </button>
+    </div>
+
+    <!-- Bottom Fast-Travel Dock -->
+    <nav id="fast-dock" class="fast-dock" aria-label="Portfolio sections">
+        <div id="dock-items" class="dock-items"></div>
+        <button id="help-btn" class="dock-util-btn" title="Show Controls & Info">?</button>
+    </nav>
+
+    <!-- Corner Pixel Minimap Radar -->
+    <div id="minimap-wrap" class="minimap-wrap" title="Click anywhere on radar to walk there">
+        <canvas id="minimap-canvas" width="152" height="96"></canvas>
+        <span class="minimap-label">MAP</span>
+    </div>
+
+    <!-- Slide-Over Interactive Content Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside id="content-drawer" class="content-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <span id="drawer-icon" class="drawer-icon">◈</span>
+                <h2 id="drawer-title">SECTION</h2>
+            </div>
+            <div class="drawer-header-actions">
+                <button id="drawer-prev" class="pixel-icon-btn" title="Previous Section (←)">◀</button>
+                <button id="drawer-next" class="pixel-icon-btn" title="Next Section (→)">▶</button>
+                <button id="drawer-close" class="pixel-icon-btn close-x" title="Close (ESC)" aria-label="Close">✕</button>
+            </div>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+        <footer class="drawer-footer">
+            <span class="drawer-shortcut"><kbd>ESC</kbd> <span data-i18n="closeHint">Back to Garden</span></span>
+            <a href="./admin.html" class="admin-link" title="Local Content & Markdown Dashboard">⚙ Local Dashboard</a>
+        </footer>
+    </aside>
+
+    <!-- Full-Page Clean Portfolio Overview / Reader Mode -->
+    <main id="overview-layer" class="overview-layer hidden" aria-label="Full Portfolio Overview">
+        <div class="overview-shell">
+            <div class="overview-hero">
+                <div class="overview-hero-left">
+                    <div>
+                        <div class="overview-kicker" id="overview-kicker">歡　迎　光　臨</div>
+                        <blockquote class="epigraph-quote overview-epigraph">
+                            <p id="overview-quote" class="overview-quote"></p>
+                            <cite id="overview-cite" class="epigraph-cite"></cite>
+                        </blockquote>
+                    </div>
+                </div>
+                <button id="return-world-btn" class="pixel-cta">🗺 <span data-i18n="returnWorld">Explore Interactive World</span></button>
+            </div>
+
+            <div class="overview-artwork-plate">
+                <img src="./asset/machine-triptych.png" alt="Everything is a machine — Risograph Triptych">
+            </div>
+
+            <nav id="overview-nav" class="overview-nav" aria-label="Jump to section"></nav>
+
+            <div id="overview-sections" class="overview-sections"></div>
+
+            <footer class="overview-footer">
+                <span>&copy; 2026 Aufheben | Sinthome · Yifei Li</span>
+                <a href="./admin.html" class="admin-link">⚙ Local Dashboard</a>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Disco Elysium Right-Side Interactive Dialogue Tape (for inspecting world objects) -->
+    <aside id="disco-column" class="disco-column hidden" role="dialog" aria-label="Object inspection dialogue">
+        <div class="disco-top-bar">
+            <div class="disco-speaker-badge">
+                <span id="disco-icon" class="disco-speaker-icon">◈</span>
+                <div>
+                    <div id="disco-title" class="disco-speaker-title">INSPECT</div>
+                    <div id="disco-sub" class="disco-speaker-sub">INTERACTIVE OBJECT</div>
+                </div>
+            </div>
+            <button id="disco-close" class="pixel-icon-btn close-x" title="Close (ESC)" aria-label="Close dialogue">✕</button>
+        </div>
+        <div id="disco-tape" class="disco-tape">
+            <div id="disco-log" class="disco-log"></div>
+            <div id="disco-choices" class="disco-choices"></div>
+        </div>
+        <button id="disco-jump-choices" class="disco-jump-choices hidden" type="button">↓ Options</button>
+    </aside>
+
+    <!-- Fishing Catch Popup Card (Appears after pressing F to reel in!) -->
+    <div id="catch-popup" class="catch-popup hidden" role="dialog" aria-label="Fishing catch">
+        <div class="catch-card" id="catch-card">
+            <div class="catch-header">
+                <span id="catch-cat-pill" class="catch-cat-pill">🐟 AQUATIC</span>
+                <span id="catch-rarity" class="catch-rarity">COMMON</span>
+            </div>
+            <div class="catch-stage">
+                <canvas id="catch-canvas" width="44" height="44"></canvas>
+            </div>
+            <h3 id="catch-title" class="catch-title">Golden Pixel Koi</h3>
+            <p id="catch-desc" class="catch-desc"></p>
+            <div id="catch-progress" class="catch-progress">Caught #1 · 1/18 discovered</div>
+            <div id="catch-actions" class="catch-actions">
+                <button id="catch-fish-again" class="pixel-cta">🎣 <span id="catch-again-lbl">Fish Again [F]</span></button>
+                <button id="catch-ok" class="pixel-cta secondary">✓ <span id="catch-ok-lbl">Keep [ESC]</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6-Second Eldritch Glitch Overlay (Tiny Cute Cthulhu Easter Egg!) -->
+    <div id="eldritch-glitch" class="eldritch-glitch hidden" aria-hidden="true">
+        <div class="glitch-slice s1"></div>
+        <div class="glitch-slice s2"></div>
+        <div class="glitch-slice s3"></div>
+        <div class="glitch-banner" id="glitch-banner">⚠ SANITY FLUCTUATING // PH'NGLUI MGLW'NAFH...</div>
+    </div>
+
+    <!-- Floating Pixel Toast -->
+    <div id="toast" class="pixel-toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

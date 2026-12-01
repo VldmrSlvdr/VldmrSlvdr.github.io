@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aufheben | Sinthome — Local Content & Markdown Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #0a0f0c;
+            --panel: #111915;
+            --surface: #18241e;
+            --surface-2: #22332a;
+            --border: #487056;
+            --border-strong: #f2eed9;
+            --outline: #050806;
+            --text: #f2eed9;
+            --muted: #9eb09e;
+            --cyan: #c4e684;
+            --green: #8ce673;
+            --gold: #f2eed9;
+            --red: #ff6b78;
+            --font-pixel: 'Silkscreen', 'DotGothic16', monospace;
+            --font-pixel-cjk: 'DotGothic16', 'Silkscreen', monospace;
+            --font-body: 'Inter', 'Noto Sans JP', -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 20px;
+            background: var(--panel);
+            border-bottom: 2px solid var(--border-strong);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 34px;
+            height: 34px;
+            image-rendering: pixelated;
+            border: 2px solid var(--cyan);
+        }
+
+        .brand h1 {
+            font-family: var(--font-pixel-cjk);
+            font-size: 18px;
+            color: var(--cyan);
+            letter-spacing: 0.04em;
+        }
+
+        .api-pill {
+            font-family: var(--font-pixel);
+            font-size: 10px;
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+        }
+
+        .api-pill.connected {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .dirty-dot {
+            font-family: var(--font-pixel);
+            font-size: 10px;
+            color: var(--gold);
+            display: none;
+        }
+
+        .dirty-dot.show { display: inline-block; }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 0 2px 0 var(--outline);
+            color: var(--text);
+            font-family: var(--font-pixel-cjk);
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.12s, background 0.12s;
+        }
+
+        .btn:hover {
+            border-color: var(--cyan);
+            background: var(--surface-2);
+        }
+
+        .btn.primary {
+            background: var(--cyan);
+            color: #090d0b;
+            border-color: var(--outline);
+            font-weight: 700;
+        }
+
+        .btn.primary:hover { filter: brightness(1.06); }
+
+        .btn.danger {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .btn.small {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 276px 1fr;
+            min-height: calc(100vh - 64px);
+        }
+
+        .sidebar {
+            background: var(--panel);
+            border-right: 2px solid var(--border);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 4px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+        }
+
+        .lang-tab {
+            padding: 7px 4px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--font-pixel-cjk);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .lang-tab.active {
+            background: var(--cyan);
+            color: #090d0b;
+            font-weight: 700;
+        }
+
+        .nav-section-title {
+            font-family: var(--font-pixel);
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 10px;
+            background: var(--surface);
+            border: 2px solid transparent;
+            color: var(--text);
+            cursor: pointer;
+            font-family: var(--font-pixel-cjk);
+            font-size: 13px;
+        }
+
+        .nav-item:hover { border-color: var(--border); }
+
+        .nav-item.active {
+            border-color: var(--cyan);
+            background: var(--surface-2);
+            color: var(--cyan);
+        }
+
+        .nav-item.section-hidden { opacity: 0.56; }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-count {
+            font-family: var(--font-pixel);
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .vis-eye {
+            padding: 2px 6px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--cyan);
+            font-size: 11px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .vis-eye.off {
+            color: var(--muted);
+            border-color: #2d4234;
+        }
+
+        .sidebar-tip {
+            margin-top: auto;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px dashed var(--border);
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+
+        .editor-main {
+            padding: 24px 28px 64px;
+            max-width: 1020px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .editor-header h2 {
+            font-family: var(--font-pixel-cjk);
+            font-size: 22px;
+            color: var(--cyan);
+        }
+
+        .card {
+            background: var(--panel);
+            border: 2px solid var(--border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card.is-hidden {
+            opacity: 0.52;
+            border-style: dashed;
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-family: var(--font-pixel-cjk);
+            font-size: 14px;
+            color: var(--cyan);
+        }
+
+        .card-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .vis-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border: 2px solid var(--cyan);
+            background: rgba(196, 230, 132, 0.14);
+            color: var(--cyan);
+            font-family: var(--font-pixel-cjk);
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .vis-toggle.hidden-state {
+            border-color: var(--muted);
+            background: rgba(158, 176, 158, 0.08);
+            color: var(--muted);
+        }
+
+        /* Drag & Drop .md Importer Zone */
+        .md-dropzone {
+            border: 2px dashed var(--cyan);
+            background: rgba(196, 230, 132, 0.06);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .md-dropzone.dragover {
+            background: rgba(196, 230, 132, 0.18);
+            border-color: var(--border-strong);
+        }
+
+        .md-dropzone h3 {
+            font-family: var(--font-pixel-cjk);
+            font-size: 16px;
+            color: var(--cyan);
+        }
+
+        .md-dropzone p {
+            font-size: 13px;
+            color: var(--muted);
+            max-width: 620px;
+            line-height: 1.5;
+        }
+
+        .md-preview-box {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 14px 16px;
+            font-size: 14px;
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .md-preview-box .md-h { color: var(--cyan); font-family: var(--font-pixel-cjk); }
+        .md-preview-box .md-pre { background: #060907; padding: 10px; border: 1px solid var(--border); overflow-x: auto; color: var(--cyan); }
+        .md-preview-box .md-quote { border-left: 3px solid var(--cyan); padding-left: 10px; color: var(--muted); }
+        .md-preview-box ul, .md-preview-box ol { padding-left: 20px; }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .field-grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            font-family: var(--font-pixel-cjk);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--cyan);
+        }
+
+        textarea {
+            min-height: 76px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        textarea.md-editor {
+            min-height: 170px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+        }
+
+        .group-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .group-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .group-bar h3 {
+            font-family: var(--font-pixel-cjk);
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        #raw-json-area {
+            width: 100%;
+            min-height: 460px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            padding: 10px 16px;
+            background: var(--panel);
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 0 2px var(--outline), 0 6px 20px rgba(0, 0, 0, 0.5);
+            color: var(--cyan);
+            font-family: var(--font-pixel-cjk);
+            font-size: 13px;
+            display: none;
+        }
+
+        .toast.show { display: block; }
+        .toast.error { border-color: var(--red); color: var(--red); }
+
+        @media (max-width: 820px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 2px solid var(--border); }
+            .field-grid, .field-grid.cols-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="./asset/figure.png" alt="Avatar">
+            <div>
+                <h1>SINTHOME // LOCAL DASHBOARD</h1>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                    <span id="api-status" class="api-pill">CHECKING LOCAL API...</span>
+                    <span id="dirty-indicator" class="dirty-dot">● UNSAVED CHANGES</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <input type="file" id="import-file" accept=".json" style="display:none;">
+            <a href="./" target="_blank" class="btn">↗ Open Homepage</a>
+            <button id="import-btn" class="btn">📂 Import JSON</button>
+            <button id="export-btn" class="btn">📥 Export JSON</button>
+            <button id="save-btn" class="btn primary">💾 Save All to Disk</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="nav-section-title">LANGUAGE (CONTENT.JSON)</div>
+                <div class="lang-switch">
+                    <button class="lang-tab active" data-lang="en">EN</button>
+                    <button class="lang-tab" data-lang="jp">日本語</button>
+                    <button class="lang-tab" data-lang="cn">中文</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="nav-section-title">SECTIONS & PUBLIC VISIBILITY</div>
+                <div id="sidebar-nav" class="nav-list"></div>
+            </div>
+
+            <div class="sidebar-tip">
+                <strong>Markdown & Hexo Workflow:</strong><br>
+                Open <strong>📋 Blog & .md Import</strong> to drag-and-drop Hexo/Obsidian <code>.md</code> files or sync directly from <code>posts_md/</code>.<br><br>
+                Press <strong>⌘S / Ctrl+S</strong> to save both <code>public/content.json</code> &amp; <code>public/posts.json</code> directly to disk.
+            </div>
+        </aside>
+
+        <main id="editor-main" class="editor-main">
+            <p style="color:var(--muted);">Loading local content...</p>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="module" src="/src/admin.js"></script>
+</body>
+
+</html>

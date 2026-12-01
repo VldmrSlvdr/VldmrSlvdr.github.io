@@ -1,0 +1,8 @@
+# Dependencies & build output (GitHub Actions builds dist/ automatically)
+node_modules/
+dist/
+
+# macOS & local scratch/reference files
+.DS_Store
+*.log
+refer/
